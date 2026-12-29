@@ -4,13 +4,13 @@
 
 Embed interactive HTML and JavaScript in **PowerPoint (PPTX), Excel (XLSX) and Word (DOCX)**. Use the [Codex skill](#html-to-pptx-with-a-codex-skill) or [Python CLI](#build-a-document-with-python) to bundle a local page, CSS, scripts and images in one document. On compatible Microsoft 365 desktops, readers can use the widget's buttons and charts right inside Office.
 
-## 1. Sunset Sprint · Race inside PowerPoint
+## 1. Sunset Sprint · A keyboard racing game on one PowerPoint slide
 
-[**Play in your browser**](https://pachypodium-brevicaule.github.io/office-interactive-html/) · [Download the PPTX](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-en.pptx) · [Download the HTML](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-en.html)
+[**Play in your browser**](https://pachypodium-brevicaule.github.io/office-interactive-html/) · [Watch the PowerPoint recording](https://pachypodium-brevicaule.github.io/office-interactive-html/media/racer.mp4) · [Download the PPTX](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-en.pptx) · [Download the HTML](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-en.html)
 
 ![Steering around rivals on the sunset highway in Sunset Sprint.](docs/media/racer.gif)
 
-Race five rivals over **1.8 km** on one slide. Pick your speed and steer freely through the bends. JavaScript projects the 3D road onto the screen as you drive.
+Press **Enter** to start, hold **W** to accelerate and use **A/D** to steer. Hit **Space** to boost past a rival. The recording ends in **2nd place at 32.31 seconds**. Can you beat all five cars over 1.8 km?
 
 **Keyboard only.** Give the game focus before pressing Enter. You may need to click once inside the slide. Use **WASD** in Slide Show because PowerPoint can intercept arrow keys. If focus moves away, the game pauses. Focus it again and press **P**. The key labels show the current input.
 
@@ -25,7 +25,7 @@ Race five rivals over **1.8 km** on one slide. Pick your speed and steer freely 
 | **Space** | Boost. Follow closely behind a rival to recharge faster. |
 | **P** | Pause or resume |
 
-The GIF shows highlights from keyboard play in PowerPoint for Windows. We cropped the recording and edited the timing.
+The GIF and MP4 show highlights recorded in the PowerPoint editing window on Windows. Framing and timing were edited. We also tested keyboard input in Slide Show. The browser demo uses the same driving code and loads a PNG in place of the embedded panorama.
 
 The English slide embeds **14.82 MiB of UTF-8 HTML**, including a 4,096 × 832 RGB panorama packed with [15.75-bit O1575 encoding](office-interactive-html/references/encoding.md). Its complete Office HTML property uses **5,240,223 UTF-16 units**. The 5,242,880-unit benchmark comes from our tests. Actual capacity can vary by Office build and environment.
 

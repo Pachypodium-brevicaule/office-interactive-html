@@ -241,7 +241,15 @@
     }
   }
   retry.onclick=load;
-  load();
+  // Keep the 8 MiB catalog out of the racing demo's initial transfer.
+  if("IntersectionObserver" in window){
+    const seen=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      seen.disconnect();
+      load();
+    },{rootMargin:"0px 0px -8% 0px"});
+    seen.observe(viewer);
+  }else load();
 
   const copy=$("copy"), label=copy.querySelector("span"), initial=label.textContent;
   let timer;

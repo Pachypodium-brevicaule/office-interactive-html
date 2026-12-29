@@ -2,7 +2,26 @@
 
 [한국어](encoding.ko.md) · [Authoring guide](authoring.md) · [Compatibility report](results.md)
 
-O1575 packs 63 bits into four UTF-16 code units. This independently developed format accepts arbitrary byte arrays. The examples use a synthetic PNG and generated test bytes. It can fit more data into a string with a fixed UTF-16 length, even when the resulting file takes more bytes on disk.
+O1575 packs 63 bits into four UTF-16 code units. This independently developed format accepts arbitrary byte arrays. The examples include generated RGB pixels, a synthetic star catalog and a test PNG. It can fit more data into a string with a fixed UTF-16 length, even when the resulting file takes more bytes on disk.
+
+## Recreate the keyboard racing game
+
+Open `examples/racer.pptx` in the release kit. To rebuild it, run the following from the skill directory with a fresh output filename. Verification compares the embedded HTML with the bundled template and decodes the panorama for a byte-by-byte comparison.
+
+```sh
+python scripts/office_html.py probe racer -o racer.pptx
+python scripts/office_html.py verify racer.pptx --source assets/racer.html --bundle --payload assets/racer.rgb
+```
+
+| English Sunset Sprint slide | Measurement |
+| --- | ---: |
+| Panorama, 4,096 × 832 pixels × 3 RGB channels | 10,223,616 bytes |
+| Base64 for these bytes | 13,631,488 UTF-16 units |
+| O1575 including the header | 5,192,974 UTF-16 units |
+| Entire Office property including JSON escaping | 5,240,223 UTF-16 units |
+| UTF-8 HTML | 15,539,303 bytes (14.82 MiB) |
+
+The complete property uses 99.95% of our 5,242,880-unit test reference. That number is an observation from our tests. Check your target Office build after changing the page. The PPTX itself is a compressed package.
 
 ## Recreate the 8 MiB galaxy
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>파워포인트에 대화형 HTML 넣기 | Office Interactive HTML</title>
-  <meta name="description" content="레이싱 게임과 별 100만 개로 그린 은하를 웹에서 체험하세요. 파워포인트 예제를 다운로드하고 PPTX, 엑셀, 워드에 HTML과 JavaScript를 넣는 방법을 알아보세요.">
+  <title>파워포인트 한 장으로 즐기는 레이싱 | Office Interactive HTML</title>
+  <meta name="description" content="파워포인트 한 장에서 키보드로 1.8km를 달려 보세요. PC에서는 웹 게임을 바로 플레이하고, 휴대폰에서는 실제 파워포인트 주행 영상을 볼 수 있습니다. PPTX와 코드를 무료로 공개합니다.">
   <meta name="theme-color" content="#070a12">
   <link rel="canonical" href="https://pachypodium-brevicaule.github.io/office-interactive-html/ko/">
   <link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/office-interactive-html/">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Office Interactive HTML">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="파워포인트 한 장에서 즐기는 레이싱 게임">
-  <meta property="og:description" content="레이싱 게임과 별 100만 개로 그린 은하를 웹에서 체험하세요. 파워포인트 예제를 다운로드하고 PPTX, 엑셀, 워드에 HTML과 JavaScript를 넣는 방법을 알아보세요.">
+  <meta property="og:title" content="파워포인트 한 장에서 키보드로 레이싱">
+  <meta property="og:description" content="파워포인트 한 장에서 키보드로 1.8km를 달려 보세요. PC에서는 웹 게임을 바로 플레이하고, 휴대폰에서는 실제 파워포인트 주행 영상을 볼 수 있습니다. PPTX와 코드를 무료로 공개합니다.">
   <meta property="og:url" content="https://pachypodium-brevicaule.github.io/office-interactive-html/ko/">
   <meta property="og:image" content="https://pachypodium-brevicaule.github.io/office-interactive-html/assets/share-ko.jpg">
   <meta property="og:image:alt" content="선셋 스프린트 웹 게임의 시작 화면">
@@ -24,6 +24,7 @@
   <link rel="icon" href="../assets/star.svg">
   <link rel="preload" href="../assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/race-video.js" defer></script>
   <script src="../assets/galaxy.js" defer></script>
 </head>
 <body>
@@ -43,7 +44,7 @@
     <div class="race-heading">
       <div>
         <div class="overline"><span></span>01 &nbsp; / &nbsp; Sunset Sprint</div>
-        <h1 id="race-title">파워포인트에서 레이싱을.</h1>
+        <h1 id="race-title">PPT 한 장으로 레이싱</h1>
       </div>
       <div class="actions">
         <a class="primary" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-ko.pptx"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-download"><path d="M12 2.7v12.5m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>PPTX 다운로드</a>
@@ -51,9 +52,19 @@
       </div>
     </div>
     <iframe id="race-frame" title="선셋 스프린트 레이싱 게임" src="../race/?lang=ko" allowfullscreen></iframe>
+    <video id="race-video" controls playsinline preload="none" aria-label="Windows용 파워포인트 편집 창에서 키보드로 달린 장면" hidden></video>
     <div class="race-note">
-      <span>키보드 전용 · 게임 선택 · Enter 출발 · WASD 운전 · Shift 드리프트 · Space 부스트 · P 일시 정지</span>
-      <a href="../race/?lang=ko" target="_blank" rel="noopener">게임 크게 열기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div class="watch-actions">
+        <a id="watch" href="../media/racer.mp4" aria-controls="race-video" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M4 1.7a1 1 0 0 1 1.5-.85l13 8.3a1 1 0 0 1 0 1.7l-13 8.3a1 1 0 0 1-1.5-.85Z"/></svg>
+          <span>PPT 주행 영상</span>
+        </a>
+        <button id="return-game" type="button" aria-controls="race-frame" hidden>← 게임으로 돌아가기</button>
+      </div>
+      <span id="video-note" hidden>Windows용 파워포인트 주행 장면 · 1.8km, 32.31초, 2위</span>
+      <a id="video-error" hidden href="../media/racer.mp4">MP4 파일 열기</a>
+      <span id="race-keys">키보드 전용 · Enter 출발 · WASD 운전 · Shift 드리프트 · Space 부스트 · P 일시 정지</span>
+      <a id="open-game" href="../race/?lang=ko" target="_blank" rel="noopener">게임 크게 열기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </section>
   <section class="hero wrap" id="demo" aria-labelledby="headline">
@@ -128,8 +139,8 @@ python scripts/office_html.py build assets/local/index.html --bundle -o demo.ppt
     <h2>자주 묻는 질문</h2>
     <div>
       <details><summary>파워포인트에서 레이싱 게임을 어떻게 시작하나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>호환되는 Microsoft 365 데스크톱 앱에서 Racer-ko.pptx를 열고 게임에 초점을 맞추세요. 화면 안을 한 번 클릭해야 할 수 있습니다. 슬라이드 쇼에서는 WASD를 권장합니다. 초점이 빠져 일시 정지되면 게임을 다시 선택하고 P를 누르세요. 화면의 키는 안내용이며 키보드로만 조작합니다. Enter로 출발해 경쟁 차량 다섯 대와 1.8 km를 달리세요. ↑ 또는 W를 누르고 있으면 가속하고 떼면 관성으로 달립니다. ↓ 또는 S를 누르고 있으면 제동합니다. 좌우 방향키나 A/D를 누르는 동안 계속 조향할 수 있습니다. 고속에서 Shift를 누르고 회전하면 드리프트합니다. C로 자동 가속을 켜고 끌 수 있고 브레이크를 밟으면 자동 가속이 꺼집니다. 스페이스바로 부스트를 쓰고 P로 일시 정지하거나 계속하세요. 완주 후 Enter로 재도전할 수 있습니다.</p></details>
-      <details><summary>파워포인트에서 어떻게 실행하나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>PPTX를 내려받아 호환되는 Microsoft 365 데스크톱 앱에서 열고 <b>stars.bin 열기</b>를 누르세요. 별 데이터가 이미 들어 있습니다. 슬라이드 쇼에서는 휠로 페이지가 넘어갈 수 있으니 화면의 확대·축소 버튼을 사용하세요.</p></details>
-      <details><summary>지금 보고 있는 화면이 파워포인트 슬라이드인가요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>이 웹 데모는 슬라이드와 같은 가상의 별 1,048,576개를 불러오고 웹과 휴대폰에 맞는 조작부를 사용합니다. PPTX에는 별 데이터가 HTML 안에 들어 있습니다. 영문 예제로 Windows용 파워포인트의 편집 화면과 슬라이드 쇼에서 드래그 회전, 확대, 초기화를 확인했습니다.</p></details>
+      <details><summary>파워포인트에서 은하는 어떻게 실행하나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>PPTX를 내려받아 호환되는 Microsoft 365 데스크톱 앱에서 열고 <b>stars.bin 열기</b>를 누르세요. 별 데이터가 이미 들어 있습니다. 슬라이드 쇼에서는 휠로 페이지가 넘어갈 수 있으니 화면의 확대·축소 버튼을 사용하세요.</p></details>
+      <details><summary>지금 보고 있는 화면이 파워포인트 슬라이드인가요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>웹에서 플레이하는 게임과 PPTX는 같은 주행 코드를 사용합니다. 웹 페이지는 배경을 PNG로 불러오고, PPTX는 배경 데이터까지 HTML 안에 담습니다. 주행 영상은 Windows용 파워포인트 편집 창에서 녹화한 장면을 편집했습니다. 은하 예제도 웹과 슬라이드가 같은 별 1,048,576개를 사용합니다.</p></details>
       <details><summary>받는 사람에게 Python이나 매크로, 추가 기능이 필요한가요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>예제에는 VBA가 없고, 별도 추가 기능을 설치할 필요도 없습니다. Office가 Microsoft 웹 구성 요소에서 HTML을 실행합니다. 앱 버전, 서비스 연결, 조직 정책에 따라 동작이 달라집니다. 오프라인 시작은 확인되지 않았습니다. 정적인 그림만 보이면 독립 실행 HTML을 내려받아 열어 보세요.</p></details>
       <details><summary>엑셀과 워드에도 제가 만든 HTML을 넣을 수 있나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>네. Python CLI와 Codex 스킬로 로컬 HTML, CSS, JavaScript, 이미지를 PPTX, XLSX 또는 DOCX로 묶을 수 있습니다. 위젯은 자체 화면 안에서 동작합니다. 셀이나 문서 본문을 직접 편집하려면 별도의 연동이 필요합니다. 워드 지원은 실험 단계입니다.</p></details>
       <details><summary>인코딩하면 데이터가 보호되나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>아니요. 문서를 읽을 수 있는 사람은 HTML과 그 안에 든 데이터를 복원할 수 있습니다. 공유해도 되는 신뢰할 수 있는 파일만 넣으세요.</p></details>

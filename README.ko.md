@@ -4,13 +4,13 @@
 
 **파워포인트(PPTX), 엑셀(XLSX), 워드(DOCX)** 안에서 HTML과 JavaScript로 만든 버튼과 차트를 직접 조작할 수 있습니다. Codex 스킬이나 Python 명령으로 HTML과 로컬 CSS, 스크립트, 이미지를 문서 하나에 묶습니다. 호환되는 Microsoft 365 데스크톱 앱이 필요합니다.
 
-## 1. 선셋 스프린트 · 파워포인트에서 레이싱 게임 즐기기
+## 1. 선셋 스프린트 · PPT 한 장에서 키보드로 레이싱
 
-[**웹에서 바로 플레이**](https://pachypodium-brevicaule.github.io/office-interactive-html/ko/) · [한국어 PPTX 받기](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-ko.pptx) · [한국어 HTML 받기](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-ko.html)
+[**웹에서 바로 플레이**](https://pachypodium-brevicaule.github.io/office-interactive-html/ko/) · [파워포인트 주행 영상](https://pachypodium-brevicaule.github.io/office-interactive-html/media/racer.mp4) · [한국어 PPTX 받기](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-ko.pptx) · [한국어 HTML 받기](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-ko.html)
 
 ![선셋 스프린트에서 노을이 지는 도로를 달리며 경쟁 차량을 추월하는 모습](docs/media/racer.gif)
 
-노을이 지는 **1.8 km** 코스에서 경쟁 차량 다섯 대와 겨뤄 보세요. 슬라이드 한 장에서 직접 속도를 조절하고 커브를 따라 자유롭게 운전할 수 있습니다. JavaScript가 차의 움직임에 맞춰 3D 도로를 원근법으로 그립니다.
+**Enter**로 시작해 **W**로 가속하고 **A/D**로 코너를 돌아 보세요. 앞차를 추월할 때는 **스페이스바**로 부스트를 씁니다. 영상에서는 1.8km를 **32.31초에 달려 2위**로 들어왔습니다. 다섯 대를 모두 추월해 보세요.
 
 **키보드 전용 게임입니다.** 게임 화면에 초점을 맞춘 뒤 Enter를 누르세요. 처음에는 화면 안을 한 번 클릭해야 할 수 있습니다. 슬라이드 쇼에서는 파워포인트가 방향키를 가져갈 수 있어 **WASD**를 권장합니다. 초점이 빠져 일시 정지되면 게임을 다시 선택하고 **P**를 누르세요. 화면에 표시된 키는 입력 상태를 보여 줍니다.
 
@@ -25,7 +25,7 @@
 | **스페이스바** | 부스트. 앞차 뒤를 바짝 따라가면 충전이 빨라집니다. |
 | **P** | 일시 정지 또는 계속하기 |
 
-GIF는 Windows용 파워포인트 편집 창에서 키보드로 플레이한 장면을 발췌해 화면 구도와 재생 시간을 조정했습니다.
+GIF와 MP4는 Windows용 파워포인트 편집 창에서 키보드로 플레이한 장면을 발췌해 화면 구도와 재생 시간을 조정했습니다. 슬라이드 쇼에서도 키 입력을 확인했습니다. 웹에서는 같은 주행 코드를 쓰고 배경은 PNG로 불러옵니다.
 
 영문 슬라이드에 삽입한 HTML은 UTF-8로 **14.82 MiB**입니다. [15.75비트 인코딩(O1575)](office-interactive-html/references/encoding.ko.md)으로 담은 4,096 × 832 픽셀의 RGB 파노라마가 포함된 크기입니다. Office HTML 속성 전체 길이는 **UTF-16 단위 5,240,223개**입니다. 비교 기준인 5,242,880개는 실험에서 얻은 추정치이며, Office의 공식 한계로 확인된 값은 아닙니다.
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interactive HTML in PowerPoint | Office Interactive HTML</title>
-  <meta name="description" content="Play Sunset Sprint or rotate a million stars in your browser. Download the PowerPoint slide and learn how to embed interactive HTML and JavaScript in PPTX, Excel and Word.">
+  <title>Keyboard racing in PowerPoint | Office Interactive HTML</title>
+  <meta name="description" content="Drive 1.8 km on one PowerPoint slide. Play Sunset Sprint with a keyboard, watch the race in PowerPoint for Windows or download the PPTX and source code.">
   <meta name="theme-color" content="#070a12">
   <link rel="canonical" href="https://pachypodium-brevicaule.github.io/office-interactive-html/">
   <link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/office-interactive-html/">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Office Interactive HTML">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Play a racing game in PowerPoint.">
-  <meta property="og:description" content="Play Sunset Sprint or rotate a million stars in your browser. Download the PowerPoint slide and learn how to embed interactive HTML and JavaScript in PPTX, Excel and Word.">
+  <meta property="og:title" content="Race with your keyboard in one PowerPoint slide">
+  <meta property="og:description" content="Drive 1.8 km on one PowerPoint slide. Play Sunset Sprint with a keyboard, watch the race in PowerPoint for Windows or download the PPTX and source code.">
   <meta property="og:url" content="https://pachypodium-brevicaule.github.io/office-interactive-html/">
   <meta property="og:image" content="https://pachypodium-brevicaule.github.io/office-interactive-html/assets/share-en.jpg">
   <meta property="og:image:alt" content="Title screen of the Sunset Sprint web game">
@@ -24,6 +24,7 @@
   <link rel="icon" href="./assets/star.svg">
   <link rel="preload" href="./assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/race-video.js" defer></script>
   <script src="./assets/galaxy.js" defer></script>
 </head>
 <body>
@@ -43,7 +44,7 @@
     <div class="race-heading">
       <div>
         <div class="overline"><span></span>01 &nbsp; / &nbsp; Sunset Sprint</div>
-        <h1 id="race-title">Race in PowerPoint.</h1>
+        <h1 id="race-title">Race in one PowerPoint slide</h1>
       </div>
       <div class="actions">
         <a class="primary" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-en.pptx"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-download"><path d="M12 2.7v12.5m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>Download PPTX</a>
@@ -51,9 +52,19 @@
       </div>
     </div>
     <iframe id="race-frame" title="Play Sunset Sprint" src="./race/?lang=en" allowfullscreen></iframe>
+    <video id="race-video" controls playsinline preload="none" aria-label="Actual keyboard play in the PowerPoint editing window on Windows" hidden></video>
     <div class="race-note">
-      <span>Keyboard only · Focus game · Enter to start · WASD to drive · Shift to drift · Space to boost · P to pause</span>
-      <a href="./race/?lang=en" target="_blank" rel="noopener">Open game<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div class="watch-actions">
+        <a id="watch" href="./media/racer.mp4" aria-controls="race-video" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M4 1.7a1 1 0 0 1 1.5-.85l13 8.3a1 1 0 0 1 0 1.7l-13 8.3a1 1 0 0 1-1.5-.85Z"/></svg>
+          <span>Watch in PowerPoint</span>
+        </a>
+        <button id="return-game" type="button" aria-controls="race-frame" hidden>← Back to game</button>
+      </div>
+      <span id="video-note" hidden>PowerPoint for Windows · 1.8 km in 32.31s · 2nd of 6</span>
+      <a id="video-error" hidden href="./media/racer.mp4">Open MP4</a>
+      <span id="race-keys">Keyboard only · Enter to start · WASD to drive · Shift to drift · Space to boost · P to pause</span>
+      <a id="open-game" href="./race/?lang=en" target="_blank" rel="noopener">Play full size<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </section>
   <section class="hero wrap" id="demo" aria-labelledby="headline">
@@ -129,7 +140,7 @@ python scripts/office_html.py build assets/local/index.html --bundle -o demo.ppt
     <div>
       <details><summary>How do I play the race in PowerPoint?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>Open Racer-en.pptx in a compatible Microsoft 365 desktop app. Focus the game first. You may need to click inside it once. Prefer WASD in Slide Show. If the game loses focus, select it again and press P. Drive with the keyboard only. The on-screen keys are indicators. Press Enter to race five rivals over 1.8 km. Hold ↑ or W to accelerate and release to coast. Hold ↓ or S to brake. Hold ← / → or A / D to steer continuously. Hold Shift while turning at speed to drift. C toggles the throttle and braking cancels it. Press Space to boost and P to pause or resume. Press Enter after finishing to retry.</p></details>
       <details><summary>How do I try the galaxy in PowerPoint?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>Download the PPTX, open it in a compatible Microsoft 365 desktop app, and click <b>Load stars.bin</b>. The file contains the data. Use the on-screen zoom buttons in Slide Show because PowerPoint can use the wheel for navigation.</p></details>
-      <details><summary>Is this the exact slide running in my browser?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>This web demo loads the same 1,048,576 simulated stars as the slide, with controls adapted for phones and browsers. In the PPTX, the star catalog is inside the HTML. We verified drag, zoom and reset in the English demo in both edit view and Slide Show in PowerPoint for Windows.</p></details>
+      <details><summary>Is this the exact slide running in my browser?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>The web game and PPTX share the same driving code. The web version loads a PNG while the slide carries its panorama inside the HTML. The video shows edited footage from PowerPoint for Windows. Both versions of the galaxy use the same 1,048,576 simulated stars.</p></details>
       <details><summary>Do recipients need Python, VBA or an add-in?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>Recipients can open the file without installing Python or a custom add-in. The example contains no VBA. Office runs the HTML through a Microsoft web component. A compatible build, access to the service and organization policy all matter. Offline startup is unverified. If you see a static image, try the standalone HTML download.</p></details>
       <details><summary>Can I embed my own HTML in Excel or Word?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>Yes. The Python CLI and Codex skill can package a local page with its CSS, JavaScript and images as PPTX, XLSX or DOCX. The widget manages its own state. Editing cells or document text requires a separate integration. Word support is experimental.</p></details>
       <details><summary>Does the encoding protect private data?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>No. Anyone with access to the document can recover the embedded page and its data. Bundle only trusted files that you intend to share.</p></details>
