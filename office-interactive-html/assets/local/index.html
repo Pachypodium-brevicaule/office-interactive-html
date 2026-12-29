@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekend walk</title>
+<link rel="stylesheet" href="styles/walk.css"></head>
+<body>
+<main>
+<header><img id="emblem" src="art/hills.svg" width="52" height="52" alt="Hills"><span>Weekend walk</span><small>ROUTE 01</small></header>
+<section>
+<div><h1>How far can you walk?</h1>
+<p>Choose a time to see how far you’ll go at 4 km/h.</p>
+<div id="buttons"><button data-time="15" aria-pressed="true">15 min</button>
+<button data-time="30" aria-pressed="false">30 min</button>
+<button data-time="45" aria-pressed="false">45 min</button></div></div>
+<article><span>Walking distance</span><strong id="distance">1.0</strong> km
+<div id="route"><div id="progress"></div></div>
+</article></section>
+<footer><span>Duration</span><output id="caption">15 min</output><small id="state">STATIC</small></footer>
+</main><script src="walk.js"></script>
+</body></html>

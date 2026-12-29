@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가격 계산 실험</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#faf7f0;color:#102e38;display:flex;min-height:100vh;align-items:center;justify-content:center;font-family:'Malgun Gothic',sans-serif;font-size:clamp(12px,min(2.45vw,3.9vh),44px)}
+main{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:84vw;max-width:34em;max-height:98vh;overflow:auto;padding:1em 0} small{letter-spacing:.15em;color:#066859;font-weight:bold;font-size:.85em}
+h1{margin:.32em 0;font-size:2em;letter-spacing:-.05em}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{white-space:nowrap;padding:.65em .4em;border-bottom:1px solid #c8cdc6}th{color:#476166;font-size:1em}td{font-size:1.65em;font-weight:bold}td:last-child{color:#006558}
+footer{margin-top:1.1em;display:flex;align-items:center;gap:.6em}button{font:inherit;border:1px solid #006558;border-radius:.35em;color:#006558;background:transparent;font-weight:bold;padding:.65em 1em;cursor:pointer}
+button:first-child{background:#006558;color:white}button:hover{border-color:#fc9112;box-shadow:0 0 0 .12em #fc9112}
+#status{margin-left:auto;font-size:.86em;font-weight:bold;color:#365867}
+@media(max-height:360px),(max-width:524px){main{width:90vw;padding:.3em 0}h1{font-size:1.65em}p{margin:.5em 0}th,td{padding:.43em .35em}button{padding:.55em .65em}footer{flex-wrap:wrap}td{font-size:1.45em}}
+@media(max-height:210px){small,p{display:none}}
+</style>
+</head>
+<body><main>
+<small>HTML LAB &nbsp; / &nbsp; 01</small>
+<h1>노트 주문 금액</h1>
+<p>노트를 한 권 더 담으면 합계가 7,500원으로 바뀝니다.</p>
+<table>
+<tr><th>단가</th><th>수량</th><th>합계</th></tr>
+<tr><td>2,500원</td><td id="qty">2권</td><td id="total">5,000원</td></tr>
+</table>
+<footer>
+<button id="add" type="button">한 권 추가</button>
+<button id="reset" type="button">초기화</button>
+<span role="status" id="status">STATIC · 초기값</span>
+</footer>
+</main>
+<script>
+(function(){
+var q=2,n=0;
+function update(){
+ document.getElementById("qty").textContent=q+"권";
+ document.getElementById("total").textContent=(2500*q).toLocaleString("ko-KR")+"원";
+ document.getElementById("status").textContent="LIVE "+n+" / "+(2500*q);
+}
+document.getElementById("add").onclick=function(){q++;n++;update()};
+document.getElementById("reset").onclick=function(){q=2;n++;update()};
+update();
+})();
+</script></body></html>

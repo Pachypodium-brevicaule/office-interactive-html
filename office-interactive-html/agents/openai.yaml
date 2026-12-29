@@ -1,0 +1,4 @@
+interface:
+  display_name: "Office Interactive HTML"
+  short_description: "Build and check HTML in PowerPoint, Excel, and Word"
+  default_prompt: "Use $office-interactive-html to audit this HTML, package it for Office, and verify which interactions work."

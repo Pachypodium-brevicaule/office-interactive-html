@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-26",
+  "clock": "KST",
+  "interval_ms": 1000,
+  "observations": "Displayed timer values sampled via desktop accessibility. A covered window can report an older frame. The timestamp is for completion of the three reads.",
+  "sideTrip": {
+    "period": "At least 30 minutes on the second slide or sheet, then return to the first in normal editing view",
+    "PowerPoint": {
+      "startKST": "13:34:20",
+      "elapsedSecAtReturn": 1887,
+      "calls": 1887,
+      "firstCountAtReturn": 1,
+      "afterOneMorePress": 2,
+      "secondPanelMinutes": 45,
+      "maxObservedGapSec": 1
+    },
+    "Excel": {
+      "startKST": "13:34:20",
+      "elapsedSecAtReturn": 1870,
+      "calls": 1870,
+      "firstCountAtReturn": 1,
+      "afterOneMorePress": 2,
+      "secondPanelMinutes": 45,
+      "maxObservedGapSec": 1
+    }
+  },
+  "samples": [
+    {
+      "readKST": "13:11:31",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 1291,
+        "intervalCalls": 1291,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 680,
+        "intervalCalls": 680,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 672,
+        "intervalCalls": 672,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "13:20:28",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 1828,
+        "intervalCalls": 1828,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 1135,
+        "intervalCalls": 1135,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 1208,
+        "intervalCalls": 1208,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "13:30:06",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 2407,
+        "intervalCalls": 2407,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 1796,
+        "intervalCalls": 1796,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 1787,
+        "intervalCalls": 1787,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "13:39:44",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 2983,
+        "intervalCalls": 2983,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 2374,
+        "intervalCalls": 2374,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 2364,
+        "intervalCalls": 2364,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "13:50:07",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 3608,
+        "intervalCalls": 3608,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 2998,
+        "intervalCalls": 2998,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 2531,
+        "intervalCalls": 2531,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "13:50:21",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 3608,
+        "intervalCalls": 3608,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 3012,
+        "intervalCalls": 3012,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 3001,
+        "intervalCalls": 3001,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "14:03:24",
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 3784,
+        "intervalCalls": 3784,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "14:03:33",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 4405,
+        "intervalCalls": 4405,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 3795,
+        "intervalCalls": 3795,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 3793,
+        "intervalCalls": 3793,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "14:14:46",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 5087,
+        "intervalCalls": 5087,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 4476,
+        "intervalCalls": 4476,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 3864,
+        "intervalCalls": 3864,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "14:15:14",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 5115,
+        "intervalCalls": 5115,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 4487,
+        "intervalCalls": 4487,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 4486,
+        "intervalCalls": 4486,
+        "maxGapSec": 1,
+        "presses": 1,
+        "visibilityEvents": 0
+      }
+    },
+    {
+      "readKST": "14:16:14",
+      "PowerPoint": {
+        "startKST": "12:49:58",
+        "elapsedSec": 5167,
+        "intervalCalls": 5167,
+        "maxGapSec": 1,
+        "presses": 2,
+        "visibilityEvents": 0
+      },
+      "Excel": {
+        "startKST": "13:00:08",
+        "elapsedSec": 4561,
+        "intervalCalls": 4561,
+        "maxGapSec": 1,
+        "presses": 2,
+        "visibilityEvents": 0
+      },
+      "Word": {
+        "startKST": "13:00:19",
+        "elapsedSec": 4552,
+        "intervalCalls": 4552,
+        "maxGapSec": 1,
+        "presses": 2,
+        "visibilityEvents": 0
+      }
+    }
+  ]
+}

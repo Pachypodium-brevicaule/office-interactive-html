@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-26",
+  "office_win": "16.0.20625.20254",
+  "standalone_edge": "159.0.4402.78",
+  "edge_origin": "local file",
+  "suite": "assets/patterns.html",
+  "columns": {
+    "pptEdit": "PPTX normal view",
+    "excelOpen": "XLSX worksheet",
+    "wordOpen": "DOCX page",
+    "edgeOpen": "Edge"
+  },
+  "results": [
+    {
+      "id": "D01",
+      "name": "script JSON · id",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D02",
+      "name": "script JSON · type",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D03",
+      "name": "template",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D04",
+      "name": "hidden div",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D05",
+      "name": "textarea",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D06",
+      "name": "hidden input",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D07",
+      "name": "data-*",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D08",
+      "name": "JS object",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D09",
+      "name": "currentScript.id",
+      "pptEdit": "NO NoMatch",
+      "excelOpen": "NO NoMatch",
+      "wordOpen": "NO NoMatch",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D10",
+      "name": "body onload",
+      "pptEdit": "NO NoMatch",
+      "excelOpen": "NO NoMatch",
+      "wordOpen": "NO NoMatch",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D11",
+      "name": "DOMContentLoaded",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D12",
+      "name": "window load",
+      "pptEdit": "NO NoMatch",
+      "excelOpen": "NO NoMatch",
+      "wordOpen": "NO NoMatch",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D13",
+      "name": "CSS data href",
+      "pptEdit": "NO NoMatch",
+      "excelOpen": "NO NoMatch",
+      "wordOpen": "NO NoMatch",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D14",
+      "name": "Inline style",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D15",
+      "name": "Blob.text",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D16",
+      "name": "ArrayBuffer",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D17",
+      "name": "FileReader data URL",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D18",
+      "name": "Bitmap from Blob",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D19",
+      "name": "PNG blob URL",
+      "pptEdit": "ERR EncodingError",
+      "excelOpen": "ERR EncodingError",
+      "wordOpen": "ERR EncodingError",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D20",
+      "name": "PNG data URL",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D21",
+      "name": "JSON parse",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D22",
+      "name": "Uint8Array",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D23",
+      "name": "URLSearchParams",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    },
+    {
+      "id": "D24",
+      "name": "Inline script tag",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK"
+    }
+  ]
+}

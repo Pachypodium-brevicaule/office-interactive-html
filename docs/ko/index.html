@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>파워포인트에 대화형 HTML 넣기 | Office Interactive HTML</title>
+  <meta name="description" content="레이싱 게임과 별 100만 개로 그린 은하를 웹에서 체험하세요. 파워포인트 예제를 다운로드하고 PPTX, 엑셀, 워드에 HTML과 JavaScript를 넣는 방법을 알아보세요.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="canonical" href="https://pachypodium-brevicaule.github.io/office-interactive-html/ko/">
+  <link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/office-interactive-html/">
+  <link rel="alternate" hreflang="ko" href="https://pachypodium-brevicaule.github.io/office-interactive-html/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://pachypodium-brevicaule.github.io/office-interactive-html/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Office Interactive HTML">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="파워포인트 한 장에서 즐기는 레이싱 게임">
+  <meta property="og:description" content="레이싱 게임과 별 100만 개로 그린 은하를 웹에서 체험하세요. 파워포인트 예제를 다운로드하고 PPTX, 엑셀, 워드에 HTML과 JavaScript를 넣는 방법을 알아보세요.">
+  <meta property="og:url" content="https://pachypodium-brevicaule.github.io/office-interactive-html/ko/">
+  <meta property="og:image" content="https://pachypodium-brevicaule.github.io/office-interactive-html/assets/share-ko.jpg">
+  <meta property="og:image:alt" content="선셋 스프린트 웹 게임의 시작 화면">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/star.svg">
+  <link rel="preload" href="../assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/galaxy.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#race">체험으로 건너뛰기</a>
+<header class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-logo"><path fill="currentColor" stroke="none" d="M12 0C13.75 8.37 15.27 10.05 24 12c-8.73 1.95-10.25 3.63-12 12C10.25 15.63 8.73 13.95 0 12 8.73 10.05 10.25 8.37 12 0Z"/></svg>Office Interactive HTML</a>
+  <nav aria-label="주 메뉴">
+    <a class="wide" href="#demo">은하 체험</a>
+    <a class="wide" href="#how">작동 원리</a>
+    <a class="wide" href="#faq">FAQ</a>
+    <a class="language" lang="en" hreflang="en" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-globe"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.25" ry="9.3"/><path d="M3 12h18"/></svg>English</a>
+    <a class="github" href="https://github.com/Pachypodium-brevicaule/office-interactive-html">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section id="race" class="race wrap" aria-labelledby="race-title">
+    <div class="race-heading">
+      <div>
+        <div class="overline"><span></span>01 &nbsp; / &nbsp; Sunset Sprint</div>
+        <h1 id="race-title">파워포인트에서 레이싱을.</h1>
+      </div>
+      <div class="actions">
+        <a class="primary" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-ko.pptx"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-download"><path d="M12 2.7v12.5m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>PPTX 다운로드</a>
+        <a class="minor" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Racer-ko.html">HTML 받기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-download"><path d="M12 2.7v12.5m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg></a>
+      </div>
+    </div>
+    <iframe id="race-frame" title="선셋 스프린트 레이싱 게임" src="../race/?lang=ko" allowfullscreen></iframe>
+    <div class="race-note">
+      <span>키보드 전용 · 게임 선택 · Enter 출발 · WASD 운전 · Shift 드리프트 · Space 부스트 · P 일시 정지</span>
+      <a href="../race/?lang=ko" target="_blank" rel="noopener">게임 크게 열기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </section>
+  <section class="hero wrap" id="demo" aria-labelledby="headline">
+    <div class="intro">
+      <div class="overline"><span></span>02 &nbsp; / &nbsp; 은하</div>
+      <h2 id="headline">별 100만 개.<br><em>슬라이드 한 장.</em></h2>
+      <p>HTML과 JavaScript로 만든 은하를 돌려보세요. 별 1,048,576개를 파워포인트 한 장에 담았습니다.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Galaxy-ko.pptx"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-download"><path d="M12 2.7v12.5m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>PPTX 다운로드</a>
+        <a class="minor" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Galaxy-ko.html">HTML 받기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-download"><path d="M12 2.7v12.5m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg></a>
+      </div>
+    </div>
+    <div class="viewer" id="viewer">
+      <div class="sky">
+        <canvas id="galaxy" tabindex="0" role="img" aria-label="가상의 별 1,048,576개로 만든 대화형 나선 은하" aria-describedby="keys"></canvas>
+        <span id="keys" hidden>드래그하거나 방향키로 회전합니다. +와 − 키로 배율을 바꾸고 Home 키로 초기화합니다.</span>
+        <div id="loading" role="status"><span>별을 불러오는 중…</span><button id="retry" hidden>다시 시도</button></div>
+      </div>
+      <div class="controls">
+        <span class="hint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-hand"><path d="M3 12h18M12 3v18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg>드래그로 회전</span>
+        <fieldset disabled aria-label="은하 조작">
+          <button type="button" id="tilt" title="시점 변경" aria-label="시점 변경"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-tilt"><g transform="rotate(-26 12 12)"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="m13 14.5-2.5 2.6 2.5 2.6"/></g><circle cx="12" cy="12" r="1.1" fill="currentColor"/></svg><span>시점</span></button>
+          <i></i>
+          <button type="button" id="zoom-out" title="축소" aria-label="축소"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-minus"><path d="M5 12h14"/></svg></button>
+          <output id="zoom">100%</output>
+          <button type="button" id="zoom-in" title="확대" aria-label="확대"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></button>
+          <i></i>
+          <button type="button" id="reset" title="시점 초기화" aria-label="시점 초기화"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-reset"><path d="M3.5 10a8.5 8.5 0 1 1 .86 6.4M3.5 4.5V10H9"/></svg></button>
+          <button type="button" id="expand" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-expand"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-exit"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg></button>
+        </fieldset>
+      </div>
+    </div>
+    <noscript>은하를 조작하려면 JavaScript를 사용 설정하세요.</noscript>
+  </section>
+  <dl class="facts wrap">
+    <div><dt>가상의 별</dt><dd>1,048,576</dd></div>
+    <div><dt>원본 별 데이터</dt><dd>8 MiB</dd></div>
+    <div><dt>삽입한 HTML</dt><dd>12.11 MiB</dd></div>
+    <div><dt>UTF-16 단위당 비트 수</dt><dd>15.75 bits</dd></div>
+  </dl>
+  <section class="wrap explainer" id="how">
+    <div class="explain">
+      <h2>작동 원리</h2>
+      <p>두 예제 모두 O1575 인코딩을 사용합니다. 레이싱 게임은 14.82 MiB의 HTML 안에 4,096 × 832 파노라마를 저장합니다. 웹에서는 같은 그림을 PNG로 불러옵니다.</p>
+      <p>별 하나의 위치, 색상, 밝기를 8바이트에 기록했습니다. 슬라이드 속 HTML에 모든 별의 데이터가 들어 있습니다. 은하를 움직이면 JavaScript가 각 별의 위치를 다시 계산해 화면에 그립니다.</p>
+      <p>O1575는 UTF-16 네 칸에 63비트를 담습니다. 원본 8 MiB를 그대로 보존하면서 Base64에 비해 <strong>UTF-16 단위 수를 61.9% 줄였습니다.</strong> 완성한 HTML의 UTF-8 크기는 12.11 MiB입니다.</p>
+      <a class="inline" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/blob/main/office-interactive-html/references/encoding.ko.md">인코딩 원리 자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <figure>
+      <figcaption>별 데이터 표현에 필요한 UTF-16 단위 수</figcaption>
+      <div class="row"><b>Base64</b><span>11,184,812</span></div><div class="rail"></div>
+      <div class="row hot"><b>O1575</b><span>4,260,909</span></div><div class="rail short"></div>
+      <small>O1575 헤더를 포함하고 HTML과 실행 코드는 제외한 수치입니다.</small>
+    </figure>
+  </section>
+  <section class="wrap build">
+    <div class="explain">
+      <h2>내 HTML로 만들기</h2>
+      <p>Python CLI나 Codex 스킬로 신뢰할 수 있는 로컬 HTML, CSS, JavaScript, 이미지를 파워포인트, 엑셀, 워드 파일 하나로 묶으세요.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Office-Interactive-HTML-v2.3-ko.zip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-download"><path d="M12 2.7v12.5m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>제작 도구 받기</a>
+        <a class="minor" href="https://github.com/Pachypodium-brevicaule/office-interactive-html/blob/main/office-interactive-html/references/authoring.ko.md">제작 가이드<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="code">
+      <div><span>압축을 푼 폴더에서 실행 · Python 3.10+</span><button id="copy" aria-label="명령어 복사"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-copy"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span>복사</span></button></div>
+      <pre><code id="commands">cd office-interactive-html
+python scripts/office_html.py build assets/local/index.html --bundle -o demo.pptx</code></pre>
+    </div>
+  </section>
+  <section id="faq" class="wrap questions">
+    <h2>자주 묻는 질문</h2>
+    <div>
+      <details><summary>파워포인트에서 레이싱 게임을 어떻게 시작하나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>호환되는 Microsoft 365 데스크톱 앱에서 Racer-ko.pptx를 열고 게임에 초점을 맞추세요. 화면 안을 한 번 클릭해야 할 수 있습니다. 슬라이드 쇼에서는 WASD를 권장합니다. 초점이 빠져 일시 정지되면 게임을 다시 선택하고 P를 누르세요. 화면의 키는 안내용이며 키보드로만 조작합니다. Enter로 출발해 경쟁 차량 다섯 대와 1.8 km를 달리세요. ↑ 또는 W를 누르고 있으면 가속하고 떼면 관성으로 달립니다. ↓ 또는 S를 누르고 있으면 제동합니다. 좌우 방향키나 A/D를 누르는 동안 계속 조향할 수 있습니다. 고속에서 Shift를 누르고 회전하면 드리프트합니다. C로 자동 가속을 켜고 끌 수 있고 브레이크를 밟으면 자동 가속이 꺼집니다. 스페이스바로 부스트를 쓰고 P로 일시 정지하거나 계속하세요. 완주 후 Enter로 재도전할 수 있습니다.</p></details>
+      <details><summary>파워포인트에서 어떻게 실행하나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>PPTX를 내려받아 호환되는 Microsoft 365 데스크톱 앱에서 열고 <b>stars.bin 열기</b>를 누르세요. 별 데이터가 이미 들어 있습니다. 슬라이드 쇼에서는 휠로 페이지가 넘어갈 수 있으니 화면의 확대·축소 버튼을 사용하세요.</p></details>
+      <details><summary>지금 보고 있는 화면이 파워포인트 슬라이드인가요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>이 웹 데모는 슬라이드와 같은 가상의 별 1,048,576개를 불러오고 웹과 휴대폰에 맞는 조작부를 사용합니다. PPTX에는 별 데이터가 HTML 안에 들어 있습니다. 영문 예제로 Windows용 파워포인트의 편집 화면과 슬라이드 쇼에서 드래그 회전, 확대, 초기화를 확인했습니다.</p></details>
+      <details><summary>받는 사람에게 Python이나 매크로, 추가 기능이 필요한가요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>예제에는 VBA가 없고, 별도 추가 기능을 설치할 필요도 없습니다. Office가 Microsoft 웹 구성 요소에서 HTML을 실행합니다. 앱 버전, 서비스 연결, 조직 정책에 따라 동작이 달라집니다. 오프라인 시작은 확인되지 않았습니다. 정적인 그림만 보이면 독립 실행 HTML을 내려받아 열어 보세요.</p></details>
+      <details><summary>엑셀과 워드에도 제가 만든 HTML을 넣을 수 있나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>네. Python CLI와 Codex 스킬로 로컬 HTML, CSS, JavaScript, 이미지를 PPTX, XLSX 또는 DOCX로 묶을 수 있습니다. 위젯은 자체 화면 안에서 동작합니다. 셀이나 문서 본문을 직접 편집하려면 별도의 연동이 필요합니다. 워드 지원은 실험 단계입니다.</p></details>
+      <details><summary>인코딩하면 데이터가 보호되나요?<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-plus"><path d="M5 12h14M12 5v14"/></svg></summary><p>아니요. 문서를 읽을 수 있는 사람은 HTML과 그 안에 든 데이터를 복원할 수 있습니다. 공유해도 되는 신뢰할 수 있는 파일만 넣으세요.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-logo"><path fill="currentColor" stroke="none" d="M12 0C13.75 8.37 15.27 10.05 24 12c-8.73 1.95-10.25 3.63-12 12C10.25 15.63 8.73 13.95 0 12 8.73 10.05 10.25 8.37 12 0Z"/></svg>Office Interactive HTML</a>
+  <a href="https://github.com/Pachypodium-brevicaule/office-interactive-html/blob/main/LICENSE">MIT 라이선스</a>
+  <a href="https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/tag/v2.3">v2.3</a>
+  <a href="https://github.com/Pachypodium-brevicaule/office-interactive-html">GitHub <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" class="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</footer>
+</body>
+</html>

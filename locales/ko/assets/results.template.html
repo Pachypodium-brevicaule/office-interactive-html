@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office 안에서 실행한 HTML 실험 결과</title>
+<style>
+:root{--paper:#fafaf6;--ink:#183c39;--green:#075e4d;--line:#cadad2;--pale:#e3f1e7;--brown:#9b401e;--gray:#506c66}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:clamp(12px,min(1.35vw,2.32vh),19px)/1.43 "Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.015em}
+main{position:fixed;inset:0;overflow:auto}article{max-width:94em;margin:auto;padding:1.5em 3.5vw}
+.line,header,.buttons,.tools,footer,.nav,.tabs{display:flex;align-items:center;gap:.55em}
+header,.line,footer{justify-content:space-between}
+.line{font-size:.79em;letter-spacing:.045em;font-weight:600;color:var(--gray)}
+.brand{display:flex;gap:.45em;align-items:center}.brand:before{content:"";width:1em;height:1em;background:#10725b;box-shadow:inset -.33em -.33em 0 #dfae5c}
+h1{font-size:2em;line-height:1.3;letter-spacing:-.055em;margin:.37em 0 .46em}
+h2{letter-spacing:-.03em;margin:.5em 0;font-size:1.25em}p{margin:.33em 0 .85em;word-break:keep-all}small,.help{color:var(--gray);font-size:.86em}
+button,input,select{font:inherit;color:inherit;padding:.4em .74em;border-radius:.35em;border:1px solid var(--line);background:white;min-width:0}
+button,select{cursor:pointer}button:hover:not(:disabled){border-color:var(--green);background:#f0f6f2;color:var(--green)}button:disabled{opacity:.47;cursor:default}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #a85825;outline-offset:2px}
+.tabs{gap:.2em}.tabs button{font-size:.93em;border:0;font-weight:600;white-space:nowrap}
+.score{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:var(--ink);color:white;padding:.68em .7em;border-radius:.45em;margin:0 0 1em}
+.score span{padding:0 1.1em;display:flex;align-items:baseline;justify-content:space-between;gap:.5em}
+.score span+span{border-left:1px solid #537470}.score b{color:#ffda8c;font-size:1.47em;white-space:nowrap;font-weight:650;letter-spacing:.01em}
+.tools{flex-wrap:wrap;margin:.7em 0}.tools input{flex:1;min-width:8.1em;max-width:23em}.tools .push{margin-left:auto}
+#count{font-size:.97em;color:var(--green);font-weight:650;min-width:4.1em}
+.table{border-top:2px solid var(--ink);overflow:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);text-align:center;padding:.49em .26em}
+th{font-size:.86em;white-space:nowrap;color:var(--gray);font-weight:600;background:#f0f2ec}
+th:first-child,td:first-child{width:5.4%}th:nth-child(2),td:nth-child(2){text-align:left;width:41%}
+td:first-child{font:.92em Consolas,monospace;color:var(--gray)}
+.cell{display:flex;gap:.75em;align-items:center}.cell button{font-size:.96em;font-weight:650;background:transparent;border:0;text-align:left;padding:0;color:var(--green);width:44%;line-height:1.25;overflow-wrap:anywhere}
+.cell button:hover{text-decoration:underline}.cell small{line-height:1.22;width:55%}
+td span{padding:.18em .65em;display:inline-block;font-size:.85em;border-radius:1em;font-weight:650;background:#e6eced;color:#415b65;white-space:nowrap}
+td span.ok{background:var(--pale);color:#125a44}td span.no{color:var(--brown);background:#fae8dc}
+td span.skip{color:#73837f;background:none}td:last-child,th:last-child{border-left:1px solid var(--line)}
+footer{margin-top:.6em}.nav{margin-left:auto;white-space:nowrap}.nav button{padding:.26em .8em}
+#page{min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
+.help{margin:.51em 0 .15em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;line-height:1.58}
+.grid section{border-top:2px solid var(--green);padding-top:.45em}.grid h2{margin:.25em 0 .7em}
+.grid p strong{color:var(--green)}code{font:95% Consolas,monospace}
+dialog{width:min(93%,41em);border:0;padding:1.4em;color:var(--ink);border-radius:.6em;font-size:1em;box-shadow:0 1.5em 6em #0c293344}
+dialog::backdrop{background:#102a29a3}dialog h2{margin-top:0}dialog button{background:var(--green);color:white}#raw{font:90%/1.6 Consolas,monospace;background:#edf5ed;padding:.75em;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:830px){.score span{display:block;padding:0 .62em;font-size:.89em}.score b{display:block;font-size:1.38em}.line{font-size:.76em}article{padding:1em 2vw}.cell small{display:none}.cell button{width:100%}th:nth-child(2),td:nth-child(2){width:29%}th:first-child,td:first-child{width:7%}.tools{gap:.35em}.tools button,.tools select,.tools input{padding:.32em .52em}.grid{gap:.85em}h1{font-size:1.6em}}
+@media(max-width:600px){header{align-items:start;flex-direction:column;gap:.15em}.tabs{margin-bottom:.6em}.line .build{display:none}.grid{grid-template-columns:1fr}.score span{padding:0 .24em}.tools input{max-width:100%}.tools .push{margin-left:0}th,td{font-size:11px;padding:.35em .05em}td span{padding:.12em .35em}th:nth-child(2),td:nth-child(2){width:25%}footer{flex-wrap:wrap}.help{font-size:11px}.cell button{font-size:11px}.score{margin-bottom:.5em}}
+@media(max-height:440px){article{padding-top:.5em}.line{display:none}.score{display:none}h1{font-size:1.2em}th,td{padding:.34em .12em}.tools{margin:.45em 0}}
+</style></head>
+<body><main><article>
+<div class="line"><span class="brand">OFFICE HTML LAB　/　2026.12.26</span><span class="build">Windows Microsoft 365　16.0.20625.20254</span></div>
+<header><h1>Office에서 작동하는 HTML 기능</h1>
+<nav class="tabs" aria-label="결과 종류"><button data-panel="matrix" aria-pressed="true">비교표</button><button data-panel="manual" aria-pressed="false">직접 조작</button><button data-panel="guide" aria-pressed="false">적용법</button></nav>
+</header>
+<div class="score"><span>기본 동작 <b>46 / 56</b></span><span>데이터·초기화 <b>19 / 24</b></span><span>그래픽·미디어 <b>22 / 24</b></span><span>API 표시만 확인 <b>8</b></span></div>
+<div id="matrix">
+<div class="tools">
+<input id="q" type="search" placeholder="기능·키워드 검색" aria-label="기능 검색">
+<select id="group" aria-label="검사 묶음"><option value="">전체 묶음</option><option value="T">기본·API</option><option value="D">데이터·초기화</option><option value="R">그래픽·미디어</option></select>
+<select id="phase" aria-label="기본 검사 시점"><option value="6">버튼 클릭 후</option><option value="5">처음 열 때</option></select>
+<div class="buttons push" aria-label="판정"><button data-kind="all" aria-pressed="true">전체</button><button data-kind="no" aria-pressed="false">실패만</button><button data-kind="api" aria-pressed="false">API만</button></div>
+</div>
+<div class="table"><table aria-label="HTML 기능별 결과">
+<thead><tr><th>ID</th><th>기능명 · 누르면 상세 보기</th><th>PPT 편집</th><th>PPT 발표</th><th>Excel</th><th>Word</th><th>Edge</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<footer><span id="count" role="status">초기화 대기</span><small id="legend">성공과 실패는 이 PC에서 관찰한 결과입니다.</small>
+<div class="nav"><button id="prev">이전</button><span id="page"></span><button id="next">다음</button></div></footer>
+<div class="help">기본 동작 집계는 클릭 후 기준입니다. 시점 선택은 T 항목에만 적용됩니다. PPT 발표는 재검사 값으로 고정했습니다. — 표시는 미측정입니다.</div>
+</div>
+<div id="manual" hidden>
+<div class="grid"><section><h2>발표 중 입력</h2>
+<p><strong>슬라이더와 드래그</strong>　기본 슬라이더가 25에서 50으로, 직접 만든 막대가 20에서 66으로 바뀌었습니다. 체크박스·드롭다운·대화상자도 작동했습니다.</p>
+<p><strong>문자 입력</strong>　PowerPoint에서 문자는 표시됐지만 글자 키의 keydown은 0회였습니다. 이때 숫자 7이 전각으로 들어왔습니다. Excel과 Word에서는 반각 7이 들어오며 1회가 기록됐습니다.</p><p><strong>휠</strong>　일반 발표에서는 다음 장으로 넘어갔고, 키오스크에서는 제자리에 머물렀습니다. 발표용 조작에는 버튼과 드래그를 권합니다.</p>
+<p><strong>상태</strong>　발표를 마치면 편집 화면에 값이 남았고, 파일을 다시 열면 초기화됐습니다.</p></section>
+<section><h2>개체와 문서의 경계</h2>
+<p><strong>세 앱에서 직접 클릭</strong>　CSS·JS·SVG를 묶은 산책 계산기는 15분에서 45분으로 바꾸면 1.0 km에서 3.0 km로 갱신됐습니다.</p>
+<p><strong>개체 두 개</strong>　각 버튼은 작동했지만 다른 개체에서 메시지나 시험용 저장값이 확인되지 않았습니다. Excel에서는 다른 시트를 열었다 돌아와도 값이 유지됐습니다.</p>
+<p><strong>셀과 본문</strong>　이 HTML에서는 Office 문서 제어 API가 노출되지 않았습니다. Word에서 일반 HTML을 가져온 대조 문서는 정적인 내용만 표시했습니다.</p></section></div></div>
+<div id="guide" hidden><div class="grid">
+<section><h2>재현하기 쉬운 구성</h2>
+<p><strong>초기화</strong>　본문 끝에서 실행하고, 중복 실행을 막으세요. <code>body onload</code>만 기다린 예제는 실행되지 않았습니다.</p>
+<p><strong>데이터</strong>　<code>data-*</code>, <code>template</code>, JS 객체가 동작했습니다. JSON script를 div 안에 넣으면 처음부터 읽혔습니다. body 직속이면 3초 뒤에도 읽히지 않았습니다.</p>
+<p><strong>이미지와 미디어</strong>　PNG·SVG와 MP4·WebM은 내장 data: 주소부터 시험하세요. 사용자 조작이 필요한 미디어에는 재생 버튼을 두세요.</p></section>
+<section><h2>배포 전 확인</h2>
+<p><strong>외부 요청</strong>　로컬 서버로 보낸 JSON 요청과 이미지 요청은 세 앱에서 도착하지 않았습니다. 브라우저에서는 도착했습니다. 외부 사이트 전체의 판정은 아닙니다.</p>
+<p><strong>파일 의존성</strong>　HTML은 문서 안에 들어갑니다. 실행에는 호환되는 Office 웹 구성 요소가 필요합니다. 다른 빌드, 정책, 오프라인에서 같은 결과를 보장할 수 없습니다.</p>
+<p><strong>저장과 공유</strong>　클릭 결과를 문서에 자동 저장하지 않습니다. 공개 가능한 데이터만 넣고, 대상 PC에서 열기·클릭·재열기를 확인하세요.</p></section></div></div>
+<dialog id="modal"><h2 id="title"></h2><p id="caption"></p><div id="raw"></div><p id="remark"></p><button id="dismiss">닫기</button></dialog>
+</article></main>
+<script>
+(()=>{
+const data=/*__DATA__*/[];
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+let page=0,kind='all';
+const labels=['PPT 편집','PPT 발표','Excel','Word','Edge'];
+const category=s=>s==='OK'?'ok':s==='-'?'skip':s==='API'||s==='NONE'?'api':'no';
+const short=s=>s==='OK'?'통과':s==='NONE'?'미표시':s==='API'?'표시':s==='-'?'—':'실패';
+function choice(key,v){all('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===v)))}
+function detail(r){
+ $('title').textContent=r[0]+'　'+r[1];$('caption').textContent=r[2];
+ const current=r[+$('phase').value];
+ $('raw').textContent=labels.map((l,k)=>l+'   '+(current[k]==='-'?'미측정':current[k])).join('\n');
+ $('remark').textContent=r[3]||(r[4]?'API나 속성 노출 여부만 검사했습니다. 실제 권한과 실행 성공은 별도로 확인하세요.':'이 판정은 해당 예제와 PC에서 확인한 범위에만 적용됩니다.');
+ $('modal').showModal()
+}
+function paint(){
+ const current=+$('phase').value,q=$('q').value.trim().toLowerCase(),group=$('group').value;
+ const a=data.filter(r=>(!group||r[0].startsWith(group))&&r.slice(0,4).join(' ').toLowerCase().includes(q)
+  &&(kind==='all'||(kind==='api'&&r[4])||(kind==='no'&&!r[4]&&r[current].slice(0,4).some(x=>category(x)==='no'))));
+ const n=innerHeight<420?4:innerHeight<560?5:innerHeight<900?6:8;
+ const pages=Math.max(1,Math.ceil(a.length/n));page=Math.max(0,Math.min(page,pages-1));
+ $('rows').replaceChildren();
+ for(const r of a.slice(page*n,page*n+n)){
+  const tr=$('rows').insertRow();tr.insertCell().textContent=r[0];
+  const cell=document.createElement('div');cell.className='cell';const btn=document.createElement('button');
+  btn.textContent=r[1];btn.onclick=()=>detail(r);const small=document.createElement('small');small.textContent=r[2];
+  cell.append(btn,small);tr.insertCell().append(cell);
+  for(const value of r[current]){
+   const tag=document.createElement('span');tag.className=category(value);tag.textContent=short(value);tag.title=value;tr.insertCell().append(tag)
+  }
+ }
+ if(!a.length){const empty=$('rows').insertRow().insertCell();empty.colSpan=7;empty.textContent='검색 조건에 맞는 항목이 없습니다.'}
+ $('count').textContent='총 '+a.length+'개';$('page').textContent=(page+1)+' / '+pages;
+ $('prev').disabled=!page;$('next').disabled=(page>=pages-1);
+ $('legend').textContent=kind==='api'?'표시는 함수나 속성 확인만 뜻합니다.':'Office 세 앱과 Edge에서 관찰한 결과입니다.'
+}
+for(const x of ['q','group','phase'])$(x).oninput=()=>{page=0;paint()};
+$('prev').onclick=()=>{page--;paint()};$('next').onclick=()=>{page++;paint()};$('dismiss').onclick=()=>$('modal').close();
+for(const b of all('[data-kind]'))b.onclick=()=>{kind=b.dataset.kind;choice('kind',kind);page=0;paint()};
+for(const b of all('[data-panel]'))b.onclick=()=>{const p=b.dataset.panel;choice('panel',p);for(const id of ['matrix','guide','manual'])$(id).hidden=p!==id};
+window.addEventListener('resize',paint);paint()
+})()
+</script></body></html>

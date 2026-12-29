@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session continuity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:6vh 7vw;font-family:'Segoe UI','Malgun Gothic',sans-serif;background:#122239;color:#f6f8ff;font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;color:#7ee4ce;font-weight:bold;font-size:2vw}
+h1{font-size:4vw;margin:2vh 0}p{font-size:1.7vw}
+strong{font-size:5vw}main{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;border-block:1px solid #567;color:white;margin-top:4vh;padding:3vh 0}
+small{font-size:1.65vw;color:#c3d7e9;display:block}
+button{font:inherit;font-size:2.2vw;border-radius:8px;background:#7ee4ce;color:#0b2232;font-weight:bold;border:0;padding:1.2vw 2.2vw;margin-right:3vw}
+#code{font:2.3vw Consolas,monospace;color:#aff6e6}footer{display:flex;align-items:center;margin-top:5vh}
+</style>
+<header><span>HTML LAB &nbsp; / &nbsp; SESSION</span><span id="sid">STATIC</span></header>
+<h1>Session continuity</h1>
+<p>Check whether the start time and click count persist. Results stay on this page.</p>
+<main>
+<div><small>Elapsed time</small><strong id="age">—</strong></div>
+<div><small>1-second timer ticks</small><strong id="ticks">—</strong></div>
+<div><small>Longest interval</small><strong id="gap">—</strong></div>
+</main>
+<footer><button id="btn">Add a click</button><span id="code">Waiting…</span></footer>
+<script>
+const el=s=>document.getElementById(s);
+const init=Date.now(), stamp=new Date(init).toTimeString().slice(0,8);
+let calls=0, last=init, max=0, presses=0, changes=0;
+function tick(timed=false){
+  const now=Date.now();
+  if(timed){calls++;max=Math.max(max,now-last);last=now}
+  const sec=Math.floor((now-init)/1000);
+  el('sid').textContent='Started '+stamp;
+  el('age').textContent=Math.floor(sec/60)+'m '+sec%60+'s';
+  el('ticks').textContent=calls;
+  el('gap').textContent=(max/1000).toFixed(1)+'s';
+  el('code').textContent='ID '+stamp+' / N '+presses+' / visibility '+changes+' / '+document.visibilityState
+}
+el('btn').onclick=()=>{presses++;tick()};
+document.onvisibilitychange=()=>{changes++;tick()};
+tick();setInterval(()=>tick(true),1000);
+</script></html>

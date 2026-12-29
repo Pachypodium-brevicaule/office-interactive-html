@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-26",
+  "office_win": "16.0.20625.20254",
+  "standalone_edge": "159.0.4402.78",
+  "edge_origin": "local file",
+  "suite": "assets/render.html",
+  "columns": {
+    "pptEdit": "PPTX normal view",
+    "excelOpen": "XLSX worksheet",
+    "wordOpen": "DOCX page",
+    "edgeOpen": "Edge",
+    "showClick": "PPTX slide show click"
+  },
+  "results": [
+    {
+      "id": "R01",
+      "name": "CSS :has",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R02",
+      "name": "Container query",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R03",
+      "name": "CSS after",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R04",
+      "name": "StyleSheet",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R05",
+      "name": "CSS font data",
+      "pptEdit": "ERR NetworkError",
+      "excelOpen": "ERR NetworkError",
+      "wordOpen": "ERR NetworkError",
+      "edgeOpen": "OK",
+      "showClick": "ERR NetworkError"
+    },
+    {
+      "id": "R06",
+      "name": "FontFace URL",
+      "pptEdit": "ERR NetworkError",
+      "excelOpen": "ERR NetworkError",
+      "wordOpen": "ERR NetworkError",
+      "edgeOpen": "OK",
+      "showClick": "ERR NetworkError"
+    },
+    {
+      "id": "R07",
+      "name": "FontFace bytes",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R08",
+      "name": "MathML",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R09",
+      "name": "SVG path",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R10",
+      "name": "SVG use",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R11",
+      "name": "SVG foreignObject",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R12",
+      "name": "SVG to canvas",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R13",
+      "name": "Image srcset",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R14",
+      "name": "Canvas to Blob",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R15",
+      "name": "Custom element",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R16",
+      "name": "Template clone",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R17",
+      "name": "HTML form reset",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R18",
+      "name": "Idle callback",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R19",
+      "name": "Animation end",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R20",
+      "name": "Frame callback",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R21",
+      "name": "CompressionStream",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R22",
+      "name": "Blob to data image",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R23",
+      "name": "MP4 seek",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    },
+    {
+      "id": "R24",
+      "name": "Video to canvas",
+      "pptEdit": "OK",
+      "excelOpen": "OK",
+      "wordOpen": "OK",
+      "edgeOpen": "OK",
+      "showClick": "OK"
+    }
+  ],
+  "units": "SVG use width / foreignObject child width / devicePixelRatio",
+  "widths": {
+    "pptEdit": [
+      25.999998092651367,
+      61.98099899291992,
+      0.9800000190734863
+    ],
+    "showClick": [
+      26,
+      62,
+      2
+    ],
+    "wordOpen": [
+      26,
+      62,
+      1
+    ],
+    "excelOpen": [
+      26,
+      62,
+      1
+    ],
+    "edgeOpen": [
+      26,
+      62,
+      1
+    ]
+  },
+  "notes": "Strict equality was replaced with 0.25 unit tolerance in R10 and R11. Earlier R10 and R11 failed only in the PPTX editor."
+}

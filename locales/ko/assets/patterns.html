@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터와 리소스</title>
+<style>
+body{margin:0;font:clamp(12px,min(1.6vw,2.9vh),33px) 'Segoe UI','Malgun Gothic',sans-serif;color:#163c47}
+#sheet{position:fixed;inset:0;overflow:auto;padding:4vh 5vw;background:#faf7f0}
+#rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(12,minmax(1.95em,5.95vh));column-gap:2.2em}
+header{display:flex;align-items:center;gap:1em;height:11vh;min-height:3.8em}header strong{font-size:1.5em;margin-right:auto}
+.row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cad3cc;gap:.6em}
+.row b{font:600 .85em Consolas,monospace;color:#046557}.row.no b{color:#993610}small{display:block;margin-top:2vh;color:#436367}
+#testarea{position:absolute;top:-2000px;left:-2000px}button{color:white;background:#006558;font:inherit;border:0;border-radius:.3em;padding:.5em 1em;cursor:pointer}
+@media(max-width:460px){#rows{grid-template-columns:1fr;grid-template-rows:auto}header{flex-wrap:wrap;height:auto}.row{min-height:2.2em}}
+</style>
+<link rel="stylesheet" href="data:text/css,%23csscheck%7Bz-index%3A801%7D">
+</head><body onload="window.labBodyLoad=17">
+<div id="sheet"><header><strong>데이터와 리소스</strong><span id="count">STATIC</span><button id="rerun">다시 확인</button></header>
+<div id="rows"></div><small>예상값은 42입니다. 항목에 마우스를 올리면 판정의 세부 정보가 보입니다.</small></div>
+<div id="testarea" aria-hidden="true">
+<script id="rawdata" type="application/json">{"n":42}</script>
+<template id="tm">{"n":42}</template>
+<div id="text" hidden>{"n":42}</div>
+<textarea id="ta" hidden readonly>{"n":42}</textarea>
+<input type="hidden" id="hs" value="42">
+<div id="da" data-sample='{"n":42}'></div>
+<div id="csscheck"></div>
+<style>#stylecheck{color:#148282}</style><label id="stylecheck">test</label>
+<details id="sec"><summary>42</summary></details>
+</div>
+<script id="seed">window.labSeed={n:42};window.labSeedId=document.currentScript?.id;</script>
+<script>
+(function(){
+const $=s=>document.getElementById(s),sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+let domReady=false,winReady=false;
+document.addEventListener('DOMContentLoaded',()=>domReady=true);
+window.addEventListener('load',()=>winReady=true);
+async function formURL(kind){
+ const data=new Uint8Array([52,50]),blob=new Blob([data],{type:'text/plain'});
+ if(kind===0)return +(await blob.text());
+ if(kind===1)return +(new TextDecoder().decode(await blob.arrayBuffer()));
+ const reader=new FileReader();const loaded=new Promise((ok,no)=>{reader.onload=()=>ok(reader.result);reader.onerror=no});reader.readAsDataURL(blob);
+ return +atob((await loaded).split(',')[1])
+}
+async function bitmap(mode){
+ const c=document.createElement('canvas');c.width=42;c.height=2;
+ c.getContext('2d').fillRect(0,0,42,2);
+ const blob=await new Promise(ok=>c.toBlob(ok));
+ if(mode===0){const o=await createImageBitmap(blob);const w=o.width;o.close();return w}
+ const im=new Image();
+ try{im.src=mode===1?URL.createObjectURL(blob):c.toDataURL();await im.decode();return im.width}
+ finally{if(mode===1)URL.revokeObjectURL(im.src)}
+}
+const items=[
+ ['script JSON · id',()=>JSON.parse($('rawdata')?.textContent||'null')?.n],
+ ['script JSON · type',()=>JSON.parse(document.querySelector('script[type="application/json"]')?.textContent||'null')?.n],
+ ['template',()=>JSON.parse($('tm').content.textContent).n],
+ ['hidden div',()=>JSON.parse($('text').textContent).n],
+ ['textarea',()=>JSON.parse($('ta').value).n],
+ ['hidden input',()=>+$('hs').value],
+ ['data-*',()=>JSON.parse($('da').dataset.sample).n],
+ ['JS object',()=>window.labSeed?.n],
+ ['currentScript.id',()=>window.labSeedId==='seed'?42:0],
+ ['body onload',()=>window.labBodyLoad===17?42:0],
+ ['DOMContentLoaded',()=>domReady?42:0],
+ ['window load',()=>winReady?42:0],
+ ['CSS data href',()=>getComputedStyle($('csscheck')).zIndex==='801'?42:0],
+ ['Inline style',()=>getComputedStyle($('stylecheck')).color==='rgb(20, 130, 130)'?42:0],
+ ['Blob.text',()=>formURL(0)],
+ ['ArrayBuffer',()=>formURL(1)],
+ ['FileReader data URL',()=>formURL(2)],
+ ['Bitmap from Blob',()=>bitmap(0)],
+ ['PNG blob URL',()=>bitmap(1)],
+ ['PNG data URL',()=>bitmap(2)],
+ ['JSON parse',()=>JSON.parse('{"n":42}').n],
+ ['Uint8Array',()=>Uint8Array.of(42)[0]],
+ ['URLSearchParams',()=>+new URLSearchParams('n=42').get('n')],
+ ['Inline script tag',()=>{const s=document.createElement('script');s.textContent='window.labDynamic=42';document.body.appendChild(s);s.remove();return window.labDynamic}]
+];
+async function run(){
+ $('rerun').disabled=true;$('rows').textContent='';let score=0,n=0;
+ const show=()=>$('count').textContent='DATA '+n+'/'+items.length+' OK '+score;
+ show();
+ const all=items.map(([name,fn],i)=>{
+  const el=document.createElement('div'),id='D'+String(i+1).padStart(2,'0');
+  el.className='row';el.id=id;el.innerHTML='<span>'+id+' &nbsp;'+name+'</span><b>...</b>';$('rows').append(el);
+  return async()=>{let status='NO',detail='';try{const value=await Promise.race([fn(),sleep(3000)]);if(value===42){status='OK';score++}else detail='NoMatch'}catch(e){status='ERR';detail=e.name}
+    n++;el.classList.toggle('no',status!=='OK');el.lastChild.textContent=status;el.title=detail||'OK';
+    el.setAttribute('aria-label',id+' '+name+' '+status+' '+detail);show()}
+ });
+ await sleep(1000);await Promise.all(all.map(fn=>fn()));$('rerun').disabled=false
+}
+$('rerun').onclick=run;run();
+})();
+</script></body></html>

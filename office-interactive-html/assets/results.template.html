@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML in Office | Compatibility report</title>
+<style>
+:root{--paper:#fafaf6;--ink:#183c39;--green:#075e4d;--line:#cadad2;--pale:#e3f1e7;--brown:#9b401e;--gray:#506c66}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:clamp(12px,min(1.35vw,2.32vh),19px)/1.43 "Segoe UI",sans-serif;letter-spacing:-.015em}
+main{position:fixed;inset:0;overflow:auto}article{max-width:94em;margin:auto;padding:1.5em 3.5vw}
+.line,header,.buttons,.tools,footer,.nav,.tabs{display:flex;align-items:center;gap:.55em}
+header,.line,footer{justify-content:space-between}
+.line{font-size:.79em;letter-spacing:.045em;font-weight:600;color:var(--gray)}
+.brand{display:flex;gap:.45em;align-items:center}.brand:before{content:"";width:1em;height:1em;background:#10725b;box-shadow:inset -.33em -.33em 0 #dfae5c}
+h1{font-size:2em;line-height:1.3;letter-spacing:-.055em;margin:.37em 0 .46em}
+h2{letter-spacing:-.03em;margin:.5em 0;font-size:1.25em}p{margin:.33em 0 .85em;word-break:keep-all}small,.help{color:var(--gray);font-size:.86em}
+button,input,select{font:inherit;color:inherit;padding:.4em .74em;border-radius:.35em;border:1px solid var(--line);background:white;min-width:0}
+button,select{cursor:pointer}button:hover:not(:disabled){border-color:var(--green);background:#f0f6f2;color:var(--green)}button:disabled{opacity:.47;cursor:default}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #a85825;outline-offset:2px}
+.tabs{gap:.2em}.tabs button{font-size:.93em;border:0;font-weight:600;white-space:nowrap}
+.score{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:var(--ink);color:white;padding:.68em .7em;border-radius:.45em;margin:0 0 1em}
+.score span{padding:0 1.1em;display:flex;align-items:baseline;justify-content:space-between;gap:.5em}
+.score span+span{border-left:1px solid #537470}.score b{color:#ffda8c;font-size:1.47em;white-space:nowrap;font-weight:650;letter-spacing:.01em}
+.tools{flex-wrap:wrap;margin:.7em 0}.tools input{flex:1;min-width:8.1em;max-width:23em}.tools .push{margin-left:auto}
+#count{font-size:.97em;color:var(--green);font-weight:650;min-width:4.1em}
+.table{border-top:2px solid var(--ink);overflow:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);text-align:center;padding:.49em .26em}
+th{font-size:.86em;white-space:nowrap;color:var(--gray);font-weight:600;background:#f0f2ec}
+th:first-child,td:first-child{width:5.4%}th:nth-child(2),td:nth-child(2){text-align:left;width:41%}
+td:first-child{font:.92em Consolas,monospace;color:var(--gray)}
+.cell{display:flex;gap:.75em;align-items:center}.cell button{font-size:.96em;font-weight:650;background:transparent;border:0;text-align:left;padding:0;color:var(--green);width:44%;line-height:1.25;overflow-wrap:anywhere}
+.cell button:hover{text-decoration:underline}.cell small{line-height:1.22;width:55%}
+td span{padding:.18em .65em;display:inline-block;font-size:.85em;border-radius:1em;font-weight:650;background:#e6eced;color:#415b65;white-space:nowrap}
+td span.ok{background:var(--pale);color:#125a44}td span.no{color:var(--brown);background:#fae8dc}
+td span.skip{color:#73837f;background:none}td:last-child,th:last-child{border-left:1px solid var(--line)}
+footer{margin-top:.6em;flex-wrap:wrap}.nav{margin-left:auto;white-space:nowrap}.nav button{padding:.26em .8em}
+#page{min-width:4em;text-align:center;font-variant-numeric:tabular-nums}
+.help{margin:.51em 0 .15em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;line-height:1.58}
+.grid section{border-top:2px solid var(--green);padding-top:.45em}.grid h2{margin:.25em 0 .7em}
+.grid p strong{color:var(--green)}code{font:95% Consolas,monospace}
+dialog{width:min(93%,41em);border:0;padding:1.4em;color:var(--ink);border-radius:.6em;font-size:1em;box-shadow:0 1.5em 6em #0c293344}
+dialog::backdrop{background:#102a29a3}dialog h2{margin-top:0}dialog button{background:var(--green);color:white}#raw{font:90%/1.6 Consolas,monospace;background:#edf5ed;padding:.75em;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:830px){.score span{display:block;padding:0 .62em;font-size:.89em}.score b{display:block;font-size:1.38em}.line{font-size:.76em}article{padding:1em 2vw}.cell small{display:none}.cell button{width:100%}th:nth-child(2),td:nth-child(2){width:29%}th:first-child,td:first-child{width:7%}.tools{gap:.35em}.tools button,.tools select,.tools input{padding:.32em .52em}.grid{gap:.85em}h1{font-size:1.6em}}
+@media(max-width:600px){header{align-items:start;flex-direction:column;gap:.15em}.tabs{margin-bottom:.6em}.line .build{display:none}.grid{grid-template-columns:1fr}.score span{padding:0 .24em}.tools input{max-width:100%}.tools .push{margin-left:0}th,td{font-size:11px;padding:.35em .05em}td span{padding:.12em .35em}th:nth-child(2),td:nth-child(2){width:25%}footer{flex-wrap:wrap}.help{font-size:11px}.cell button{font-size:11px}.score{margin-bottom:.5em}}
+@media(max-width:480px){.tabs button{padding-inline:.55em}.score{grid-template-columns:1fr 1fr;row-gap:.6em}.score span:nth-child(3){border-left:0}.table table{min-width:405px}.buttons{flex-wrap:wrap}}
+@media(max-height:440px){article{padding-top:.5em}.line{display:none}.score{display:none}h1{font-size:1.2em}th,td{padding:.34em .12em}.tools{margin:.45em 0}}
+</style></head>
+<body><main><article>
+<div class="line"><span class="brand">OFFICE HTML LAB　/　26 DEC 2026</span><span class="build">Windows Microsoft 365　16.0.20625.20254</span></div>
+<header><h1>HTML in Office</h1>
+<nav class="tabs" aria-label="Report sections"><button data-panel="matrix" aria-pressed="true">Results</button><button data-panel="manual" aria-pressed="false">Hands-on tests</button><button data-panel="guide" aria-pressed="false">Tips</button></nav>
+</header>
+<div class="score"><span>Basics <b>46 / 56</b></span><span>Data &amp; startup <b>19 / 24</b></span><span>Rendering <b>22 / 24</b></span><span>API checks <b>8</b></span></div>
+<div id="matrix">
+<div class="tools">
+<input id="q" type="search" placeholder="Search checks" aria-label="Search checks">
+<select id="group" aria-label="Test suite"><option value="">All suites</option><option value="T">Basics &amp; APIs</option><option value="D">Data &amp; startup</option><option value="R">Rendering</option></select>
+<select id="phase" aria-label="Timing for T checks"><option value="6">After click</option><option value="5">On open</option></select>
+<div class="buttons push" aria-label="Filter results"><button data-kind="all" aria-pressed="true">All</button><button data-kind="no" aria-pressed="false">Office failures</button><button data-kind="api" aria-pressed="false">APIs</button></div>
+</div>
+<div class="table"><table aria-label="Recorded HTML compatibility checks">
+<thead><tr><th>ID</th><th>Check · click for details</th><th>PPT edit</th><th>PPT show</th><th>Excel</th><th>Word</th><th>Edge</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<footer><span id="count" role="status">Loading</span><small id="legend">Results from one PC.</small>
+<div class="nav"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></footer>
+<div class="help">The totals above use the rerun. Timing applies only to T checks. The slide show column always shows the rerun. A dash means untested.</div>
+</div>
+<div id="manual" hidden>
+<div class="grid"><section><h2>Slide show controls</h2>
+<p><strong>Drag.</strong> A native slider moved from 25 to 50 and a custom bar moved from 20 to 66. Checkboxes, dropdowns and dialogs also worked.</p>
+<p><strong>Type.</strong> PowerPoint displayed the full-width digit ７ but recorded no keydown event for it. Excel and Word displayed 7 and recorded one event each.</p>
+<p><strong>Scroll.</strong> The wheel advanced a regular slide show. Kiosk mode kept the same slide. Use buttons and dragging for presentation controls.</p>
+<p><strong>Resume.</strong> Values carried over to edit view when the slide show ended. Reopening the file reset them.</p></section>
+<section><h2>Widgets and documents</h2>
+<p><strong>Click.</strong> In all three apps, changing walk time from 15 to 45 minutes updated the distance from 1.0 to 3.0 km. The calculator bundled CSS, JavaScript and SVG images.</p>
+<p><strong>Switch widgets.</strong> Each button worked independently. Neither widget saw messages or stored test values from the other. Excel retained the value when switching sheets and back.</p>
+<p><strong>Edit the document.</strong> None of the Office document APIs we checked were visible to the widget. A separate Word test using ordinary HTML import showed static content.</p></section></div></div>
+<div id="guide" hidden><div class="grid">
+<section><h2>Build the page</h2>
+<p><strong>Startup.</strong> Initialize once at the end of the body. The example that waited for <code>body onload</code> never started.</p>
+<p><strong>Data.</strong> <code>data-*</code>, <code>template</code> and JavaScript objects worked. A JSON script inside a div was readable immediately. Placing it directly under the body left it unreadable after three seconds.</p>
+<p><strong>Images and media.</strong> Try embedded data URLs for PNG, SVG, MP4 and WebM files. Include a play button for media that requires a user action.</p></section>
+<section><h2>Before sharing</h2>
+<p><strong>Network.</strong> JSON and image requests reached a local server from the browser only. None arrived from the three Office apps. External sites were untested.</p>
+<p><strong>Dependencies.</strong> The file carries the HTML. Running it requires a compatible Office web component. Builds, policies and offline conditions may affect playback.</p>
+<p><strong>Saving.</strong> Clicks do not automatically save changes to the document. Embed only data recipients may read. Open the file, click a control and reopen it on the target PC.</p></section></div></div>
+<dialog id="modal"><h2 id="title"></h2><p id="caption"></p><div id="raw"></div><p id="remark"></p><button id="dismiss">Close</button></dialog>
+</article></main>
+<script>
+(()=>{
+const data=/*__DATA__*/[];
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+let page=0,kind='all';
+const labels=['PPT edit','PPT show','Excel','Word','Edge'];
+const category=s=>s==='OK'?'ok':s==='-'?'skip':s==='API'||s==='NONE'?'api':'no';
+const short=s=>s==='OK'?'Pass':s==='NONE'?'Absent':s==='API'?'Present':s==='-'?'—':'Fail';
+function choice(key,v){all('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===v)))}
+function detail(r){
+ $('title').textContent=r[0]+'　'+r[1];$('caption').textContent=r[2];
+ const current=r[+$('phase').value];
+ $('raw').textContent=labels.map((l,k)=>l+'   '+(current[k]==='-'?'Untested':current[k])).join('\n');
+ $('remark').textContent=r[3]||(r[4]?'Only API visibility was checked. Verify permissions and behavior separately.':'These observations apply to the example and PC tested.');
+ $('modal').showModal()
+}
+function paint(){
+ const current=+$('phase').value,q=$('q').value.trim().toLowerCase(),group=$('group').value;
+ const a=data.filter(r=>(!group||r[0].startsWith(group))&&r.slice(0,4).join(' ').toLowerCase().includes(q)
+  &&(kind==='all'||(kind==='api'&&r[4])||(kind==='no'&&!r[4]&&r[current].slice(0,4).some(x=>category(x)==='no'))));
+ const n=innerHeight<420?4:innerHeight<560?5:innerHeight<900?6:8;
+ const pages=Math.max(1,Math.ceil(a.length/n));page=Math.max(0,Math.min(page,pages-1));
+ $('rows').replaceChildren();
+ for(const r of a.slice(page*n,page*n+n)){
+  const tr=$('rows').insertRow();tr.insertCell().textContent=r[0];
+  const cell=document.createElement('div');cell.className='cell';const btn=document.createElement('button');
+  btn.textContent=r[1];btn.onclick=()=>detail(r);const small=document.createElement('small');small.textContent=r[2];
+  cell.append(btn,small);tr.insertCell().append(cell);
+  for(const value of r[current]){
+   const tag=document.createElement('span');tag.className=category(value);tag.textContent=short(value);tag.title=value;tr.insertCell().append(tag)
+  }
+ }
+ if(!a.length){const empty=$('rows').insertRow().insertCell();empty.colSpan=7;empty.textContent='No checks match these filters.'}
+ $('count').textContent=a.length+(a.length===1?' check':' checks');$('page').textContent=(page+1)+' / '+pages;
+ $('prev').disabled=!page;$('next').disabled=(page>=pages-1);
+ $('legend').textContent=kind==='api'?'Present means the feature was visible.':'Recorded in three Office apps and Edge.'
+}
+for(const x of ['q','group','phase'])$(x).oninput=()=>{page=0;paint()};
+$('prev').onclick=()=>{page--;paint()};$('next').onclick=()=>{page++;paint()};$('dismiss').onclick=()=>$('modal').close();
+for(const b of all('[data-kind]'))b.onclick=()=>{kind=b.dataset.kind;choice('kind',kind);page=0;paint()};
+for(const b of all('[data-panel]'))b.onclick=()=>{const p=b.dataset.panel;choice('panel',p);for(const id of ['matrix','guide','manual'])$(id).hidden=p!==id};
+window.addEventListener('resize',paint);paint()
+})()
+</script></body></html>

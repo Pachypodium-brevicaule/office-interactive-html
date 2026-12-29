@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100만 개의 별 · Office Interactive HTML</title>
+<link rel="stylesheet" href="galaxy.css"></head><body>
+<main>
+  <header><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C18 13 19 14 32 16C19 18 18 19 16 32C14 19 13 18 0 16C13 14 14 13 16 0Z"/></svg>Office Interactive HTML</span><span class="type" id="host">POWERPOINT &nbsp;/&nbsp; 01</span>
+    <div id="controls" hidden>
+      <span id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>드래그로 회전</span>
+      <div class="zoom">
+        <button id="zoomOut" aria-label="축소">−</button>
+        <span id="zoomLevel" aria-live="polite">100%</span>
+        <button id="zoomIn" aria-label="확대">+</button>
+      </div>
+    </div>
+  </header>
+  <section>
+    <div class="copy">
+      <h1>별 100만 개.<br><em>슬라이드 한 장.</em></h1>
+      <dl>
+        <div><dt>원본 파일</dt><dd id="raw">stars.bin</dd></div>
+        <div><dt>HTML · UTF-8</dt><dd id="html">—</dd></div>
+        <div><dt>인코딩</dt><dd>O1575 <span>·</span> 15.75비트<small> / 단위</small></dd></div>
+      </dl>
+      <div class="buttons"><button id="go" disabled>stars.bin 열기</button><button id="reset" hidden>시점 초기화</button></div>
+    </div>
+    <div class="view">
+      <canvas id="scene" width="1192" height="760" role="img" aria-describedby="keys" aria-label="슬라이드 속 별 좌표로 그린 가상의 나선 은하"></canvas>
+      <span id="keys" hidden>드래그하거나 방향키로 회전하세요. +와 − 키로 배율을 바꾸고 Home 키로 처음 시점으로 돌아갑니다.</span>
+      <span id="point" aria-hidden="true"></span>
+      <div id="cover"><div class="core"><strong id="size">8 MiB</strong><span id="name">stars.bin</span></div></div>
+      <output id="status" role="status">STATIC</output>
+    </div>
+  </section>
+  <footer>
+    <div class="compare"><b>UTF-16 단위 수</b><span>인코딩한 데이터 비교</span></div>
+    <div class="bars">
+      <div>Base64<i><u></u></i><b id="base">—</b></div>
+      <div>O1575<i><u id="ratio"></u></i><b id="packed">—</b></div>
+    </div>
+    <div class="saving"><strong id="pct">—</strong><span>단위 수 절감</span></div>
+  </footer>
+</main>
+<div hidden><!--OFFICE1575-STATS--></div>
+<!--OFFICE1575-->
+<script src="galaxy.js"></script>
+</body></html>

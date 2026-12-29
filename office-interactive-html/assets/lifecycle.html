@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Startup sequence</title>
+<style>
+body{margin:0;font-family:"Segoe UI","Malgun Gothic",sans-serif;color:#0a3f43;background:#f2f7f7}
+main{position:fixed;inset:0;padding:3vh 5vw;overflow:auto;font-size:clamp(11px,1.63vw,32px)}
+h1{font-size:1.65em;margin:.3em 0}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:.32em;border-bottom:1px solid #9dbeba}th{color:#426766}
+small{display:block;margin:1em 0}.bad{color:#9e3e1e}pre{white-space:pre-wrap}
+</style></head>
+<body onload="window.bodyReady=1">
+<main>
+<h1>Startup sequence</h1>
+<small>JSON¹ sits directly in the body. JSON² sits inside a div. 1 means detected and 0 means undetected.</small>
+<table><thead><tr><th>Stage</th><th>JSON¹</th><th>JSON²</th><th>DIV</th><th>JS</th><th>DOM</th><th>load</th><th>body</th></tr></thead><tbody id="out"></tbody></table>
+<small id="verdict">STATIC</small>
+</main>
+<div hidden data-n="42" id="static-data"></div>
+<script id="static-json" type="application/json">{"n":42}</script>
+<div hidden><script id="nested-json" type="application/json">{"n":42}</script></div>
+<script>window.seedHTML=42;</script>
+<script>
+(function(){
+const byId=id=>document.getElementById(id);
+let dom=0,load=0;
+let records=[];
+function inspect(phase){
+ const data=byId("static-json");
+ const json=data&&data.textContent.includes('42');
+ const div=byId("static-data")?.dataset.n==='42';
+ const flags=[json,byId('nested-json')?.textContent.includes('42'),div,window.seedHTML===42,dom,load,window.bodyReady].map(t=>t?1:0);
+ records.push([phase,document.readyState,flags]);
+ const out=byId("out");if(!out)return;
+ out.textContent='';
+ for(const [i,[name,ready,values]] of records.entries()){
+   const tr=document.createElement('tr');
+   tr.setAttribute("aria-label","INIT "+name+" "+ready+" "+values.join(""));
+   tr.id="R"+i;
+   for(const value of [name,...values]){
+     const td=tr.appendChild(document.createElement('td'));td.textContent=value;
+     if(value===0)td.className='bad'
+   }
+   out.append(tr)
+ }
+ byId("verdict").textContent="INIT LOG  "+records.map(([p,r,v])=>p+"."+r[0]+"."+v.join("")).join(" | ")
+}
+document.addEventListener('DOMContentLoaded',()=>{dom=1;inspect('dom')});
+window.addEventListener('load',()=>{load=1;inspect('load')});
+inspect('inline');
+queueMicrotask(()=>inspect('micro'));
+setTimeout(()=>inspect('task'),0);
+requestAnimationFrame(()=>inspect('raf'));
+setTimeout(()=>inspect('100ms'),100);
+setTimeout(()=>inspect('1000ms'),1000);
+setTimeout(()=>inspect('3000ms'),3000);
+})();
+</script></body></html>

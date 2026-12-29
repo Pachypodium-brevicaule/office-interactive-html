@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>Portal test</title>
+<style>
+body{font-family:Segoe UI,sans-serif;font-size:clamp(12px,2.3vw,29px);padding:1.2em;color:#11384b}
+li{margin:.4em 0}
+button{font:inherit}
+</style>
+<h1>Loopback control</h1>
+<ul id="rows"></ul>
+<button id="test">Run check</button><strong id="done">Starting</strong>
+<script id="fixed" type="application/json">{"sample":42}</script>
+<script>
+const base='@base@';
+const $=s=>document.getElementById(s);
+const checks=[
+ ["Inline JSON",async()=>JSON.parse($('fixed').textContent).sample===42],
+ ["Data fetch",async()=> (await (await fetch('data:application/json,%7B%22sample%22:42%7D')).json()).sample===42],
+ ["Local fetch",async()=> (await (await fetch(base+'/fixed.json',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})).json()).sample===42],
+ ["Local XHR",()=>new Promise((ok,no)=>{let x=new XMLHttpRequest();x.open('GET',base+'/fixed.json');x.onload=()=>ok(x.status===200&&JSON.parse(x.responseText).sample===42);x.onerror=()=>no(new Error());x.send()})],
+ ["Local image",async()=>{let i=new Image();i.referrerPolicy='no-referrer';i.src=base+'/icon.png';await i.decode();return i.width===192}],
+ ["Delayed Office objects",async()=>{await new Promise(r=>setTimeout(r,3200));return !!(globalThis.Office?.context?.document||globalThis.Excel?.run||globalThis.Word?.run||globalThis.PowerPoint?.run)}]
+];
+async function run(){
+ $('test').disabled=true;$('done').textContent=' Checking';$('rows').textContent='';
+ await Promise.all(checks.map(async([name,fn],i)=>{
+   const row=document.createElement('li');$('rows').append(row);
+   const tag='NET '+i+' '+name+' ';row.textContent=tag+'...';
+   try{let r=await Promise.race([fn(),new Promise((ok,no)=>setTimeout(()=>no(new Error("timeout")),7000))]);row.textContent=tag+(r?'OK':'NO')}
+   catch(e){row.textContent=tag+e.name+' '+(e.message==='timeout'?'timeout':'')}
+ }));
+ $('test').disabled=false;$('done').textContent=' Complete';
+}
+$('test').onclick=run;run();
+</script></html>

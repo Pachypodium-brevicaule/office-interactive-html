@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Input controls</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123f42;background:#f3f7f6;font-family:"Segoe UI","Malgun Gothic",sans-serif}
+main{position:fixed;inset:0;overflow:auto;padding:4vh 5vw;font-size:clamp(12px,1.9vw,38px)}
+h1{font-size:1.5em;margin:0}.space{display:flex;align-items:center;justify-content:space-between;gap:1em}
+#value{font-variant-numeric:tabular-nums;font-weight:700;font-size:2em;color:#007363}
+fieldset{border:0;display:grid;gap:.8em;padding:0;margin:.55em 0 1em;grid-template-columns:2fr 1fr 1.25fr;align-items:center}
+input,button,select{font:inherit;min-width:0;border:1px solid #97b8b5;border-radius:.4em;padding:.55em;accent-color:#007164}
+input[type=range]{display:block;width:100%;padding:0;margin:.7em 0 1em;height:1.3em}input[type=checkbox]{width:1.1em;height:1.1em;vertical-align:middle}
+#track{height:3.3em;position:relative;background:#d7ebe7;border-radius:.55em;touch-action:none;cursor:grab;user-select:none;overflow:hidden}
+#bar{height:100%;width:20%;background:#60cbaa}#marker{pointer-events:none;position:absolute;left:1em;top:.85em;font-weight:600}
+button{background:#006a60;color:#fff;border:0;cursor:pointer;padding:.58em 1.12em}
+:focus-visible{outline:3px solid #ff8c22;outline-offset:2px}dialog{border:0;padding:1.4em;border-radius:.65em;color:inherit;font:inherit}dialog::backdrop{background:#062b35aa}
+output{display:block;margin-top:1em;font-size:.85em;font-weight:600}
+small{display:block;color:#396461;margin:.8em 0}
+</style></head><body>
+<main>
+<div class="space"><h1>Input controls</h1><span id="value">25%</span></div>
+<input id="rate" type="range" min="0" max="100" value="25" aria-label="Percentage">
+<fieldset><input id="text" type="text" placeholder="Type up to 20 characters" maxlength="20" aria-label="Sample text">
+<label><input type="checkbox" id="opt"> Highlight</label>
+<select id="mode" aria-label="Orientation"><option value="a">Horizontal</option><option value="b">Vertical</option></select></fieldset>
+<div id="track" tabindex="0" role="slider" aria-label="Position" aria-valuenow="20"><div id="bar"></div><span id="marker">Drag here or use the mouse wheel</span></div>
+<div class="space"><small>Only the values in this widget change.</small><button id="open">Open dialog</button></div>
+<output id="status" aria-live="polite">STATIC</output>
+<dialog id="dlg"><p>This dialog opened inside the HTML widget.</p><button id="close">Close</button></dialog>
+</main>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), track=$('track'),dlg=$('dlg');
+ let x=20,drags=0,wheel=0,keys=0,modal='idle',dragging=false;
+ function paint(){
+   x=Math.max(0,Math.min(100,x));
+   $('bar').style.width=x+'%';track.setAttribute('aria-valuenow',x);
+   $('value').textContent=$('rate').value+'%';
+   $('bar').style.background=$('opt').checked?'#f7ba55':'#60cbaa';
+   $('status').textContent='INPUT '+'range='+$('rate').value+' chars='+$('text').value.length+' check='+Number($('opt').checked)+' mode='+$('mode').value+' pos='+x+' drag='+drags+' wheel='+wheel+' keys='+keys+' modal='+modal
+ }
+ for(const id of ['rate','text','opt','mode']) $(id).addEventListener('input',paint);
+ $('text').addEventListener('keydown',()=>{keys++;paint()});
+ const move=e=>{const r=track.getBoundingClientRect();x=Math.round(100*(e.clientX-r.left)/r.width);paint()};
+ track.addEventListener('pointerdown',e=>{dragging=true;track.setPointerCapture(e.pointerId);move(e)});
+ track.addEventListener('pointermove',e=>{if(dragging){drags++;move(e)}});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(type,()=>dragging=false);
+ track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();x+=e.key==='ArrowLeft'?-1:1;paint()}});
+ track.addEventListener('wheel',e=>{e.preventDefault();wheel++;x-=Math.sign(e.deltaY);paint()},{passive:false});
+ $('open').onclick=()=>{try{dlg.showModal();modal=dlg.open?'open':'no'}catch(e){modal=e.name}paint()};
+ $('close').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{modal='closed';paint()});paint()
+})();
+</script></body></html>

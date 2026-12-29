@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunset Sprint · Office Interactive HTML</title>
+  <link rel="stylesheet" href="racer.css">
+</head>
+<body>
+<main id="game" data-state="loading">
+  <canvas id="track" width="1600" height="900" tabindex="0" aria-label="Sunset Sprint"></canvas>
+  <div id="splash">
+    <div id="title" aria-label="Sunset Sprint"><div>SUNSET</div><div>SPRINT</div></div>
+    <div id="caption"></div>
+  </div>
+  <div id="intro">
+    <div id="start">Loading…</div>
+    <div id="tips"></div>
+    <div id="data"></div>
+  </div>
+  <div id="drive" hidden>
+    <kbd id="left">←</kbd><kbd id="right">→</kbd>
+    <kbd id="up">↑</kbd><kbd id="down">↓</kbd><kbd id="drift">SHIFT</kbd>
+    <kbd id="boost"><span id="energy"></span><b>SPACE</b></kbd>
+    <kbd id="pause">P</kbd>
+  </div>
+  <div id="result" hidden>
+    <div id="resultLabel"></div>
+    <strong id="resultText"></strong>
+    <div id="score"></div>
+    <div id="again"></div>
+  </div>
+</main>
+<div hidden><!--OFFICE1575-STATS--></div>
+<!--OFFICE1575-->
+<script src="racer-car.js"></script>
+<script src="racer.js"></script>
+</body>
+</html>

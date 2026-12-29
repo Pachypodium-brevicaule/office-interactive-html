@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One million stars · Office Interactive HTML</title>
+<link rel="stylesheet" href="galaxy.css"></head><body>
+<main>
+  <header><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C18 13 19 14 32 16C19 18 18 19 16 32C14 19 13 18 0 16C13 14 14 13 16 0Z"/></svg>Office Interactive HTML</span><span class="type" id="host">POWERPOINT &nbsp;/&nbsp; 01</span>
+    <div id="controls" hidden>
+      <span id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Drag to rotate</span>
+      <div class="zoom">
+        <button id="zoomOut" aria-label="Zoom out">−</button>
+        <span id="zoomLevel" aria-live="polite">100%</span>
+        <button id="zoomIn" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </header>
+  <section>
+    <div class="copy">
+      <h1>A million stars.<br><em>One slide.</em></h1>
+      <dl>
+        <div><dt>Source file</dt><dd id="raw">stars.bin</dd></div>
+        <div><dt>HTML · UTF-8</dt><dd id="html">—</dd></div>
+        <div><dt>Encoding</dt><dd>O1575 <span>·</span> 15.75 bits<small> / unit</small></dd></div>
+      </dl>
+      <div class="buttons"><button id="go" disabled>Load stars.bin</button><button id="reset" hidden>Reset view</button></div>
+    </div>
+    <div class="view">
+      <canvas id="scene" width="1192" height="760" role="img" aria-describedby="keys" aria-label="A synthetic spiral galaxy drawn from embedded star coordinates"></canvas>
+      <span id="keys" hidden>Drag or use the arrow keys to rotate. Use plus and minus to zoom, Home to reset.</span>
+      <span id="point" aria-hidden="true"></span>
+      <div id="cover"><div class="core"><strong id="size">8 MiB</strong><span id="name">stars.bin</span></div></div>
+      <output id="status" role="status">STATIC</output>
+    </div>
+  </section>
+  <footer>
+    <div class="compare"><b>UTF-16 units</b><span>Encoded data only</span></div>
+    <div class="bars">
+      <div>Base64<i><u></u></i><b id="base">—</b></div>
+      <div>O1575<i><u id="ratio"></u></i><b id="packed">—</b></div>
+    </div>
+    <div class="saving"><strong id="pct">—</strong><span>fewer units</span></div>
+  </footer>
+</main>
+<div hidden><!--OFFICE1575-STATS--></div>
+<!--OFFICE1575-->
+<script src="galaxy.js"></script>
+</body></html>

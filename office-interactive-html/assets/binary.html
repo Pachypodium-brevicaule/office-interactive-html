@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary data check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153e39;background:#f7f7ef;font:clamp(12px,min(2.3vw,4.2vh),42px)/1.5 "Segoe UI","Malgun Gothic",sans-serif}
+main{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;padding:6vh 6vw;gap:1em}
+header,footer{display:flex;gap:.7em;justify-content:space-between;align-items:center}
+header{font-weight:650;letter-spacing:.07em;font-size:.8em;border-bottom:1px solid #bbccc0;padding-bottom:.8em}
+section{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:1em}
+h1{font-size:1.55em;letter-spacing:-.05em;margin:0 0 .4em}p{margin:.24em 0;font-size:.88em;word-break:keep-all}
+figure{margin:0;aspect-ratio:16/9;background:#e0e9dd;border-radius:.45em;display:grid;place-items:center;overflow:hidden;color:#507163}
+figure img{display:block;width:100%;height:auto;image-rendering:pixelated}
+button{cursor:pointer;background:#075b4e;color:white;border:0;border-radius:.45em;padding:.65em 1.2em;font:inherit;font-weight:600}
+button+button{background:transparent;color:#075b4e;border:1px solid #78988d}button:focus-visible{outline:3px solid #ab6537;outline-offset:2px}
+footer{justify-content:start;flex-wrap:wrap}output{font-size:.78em;font-weight:bold;margin-left:auto}
+@media(max-width:460px){section{display:block}figure{margin-top:.85em}output{margin:0}}
+</style></head><body>
+<main>
+<header><span>OFFICE HTML LAB</span><span>O1575 · 15.75 bits / UTF-16 unit</span></header>
+<section><div><h1>Restore embedded data</h1>
+<p>Check the recovered bytes against the stored length and CRC32.</p>
+<p id="metrics" style="color:#006b5b;font-weight:600;font-size:.79em"></p>
+<p id="info">Select Restore &amp; check to see the result.</p>
+</div><figure id="view">Preview</figure></section>
+<footer><button id="restore">Restore &amp; check</button><button id="reset">Reset</button><output id="status" role="status">STATIC</output></footer>
+</main>
+<div hidden><!--OFFICE1575-STATS--></div>
+<!--OFFICE1575-->
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const meta=$('office1575-metrics');
+  if(meta){
+    const m=JSON.parse(meta.textContent);
+    const size=n=>n>=1048576?(n/1048576).toFixed(2)+' MiB':n.toLocaleString('en-US')+' B';
+    $('metrics').textContent='Source '+size(m.raw_bytes)+' · HTML (UTF-8) '+size(m.html_utf8_bytes);
+    $('metrics').title='contentBlockHtml · '+m.property_utf16_units.toLocaleString('en-US')+' UTF-16';
+  }
+  let run=0;
+  function reset(){
+    run++;$('view').textContent='Preview';$('status').textContent='READY';
+    $('info').textContent='Select Restore & check to see the result.'
+  }
+  $('restore').onclick=async()=>{
+    const id=++run;
+    try{
+      const raw=Office1575.fromPage();
+      const crc=Office1575.crcHex(raw);
+      $('info').textContent=raw.byteLength.toLocaleString('en-US')+' bytes · CRC32 '+crc;
+      $('status').textContent='PASS '+raw.length+' / '+crc;
+      $('view').textContent='Data restored';
+      if(raw.length>=8&&[137,80,78,71,13,10,26,10].every((v,i)=>raw[i]===v)){
+        const fr=new FileReader();
+        const url=await new Promise((ok,no)=>{
+          fr.onload=()=>ok(fr.result);fr.onerror=()=>no(Error('image'));
+          fr.readAsDataURL(new Blob([raw],{type:'image/png'}))
+        });
+        const img=new Image();img.alt='Restored PNG';img.src=url;await img.decode();
+        if(id===run){
+          $('view').replaceChildren(img);
+          $('status').textContent+=' / '+img.naturalWidth+'×'+img.naturalHeight
+        }
+      }
+    }catch(e){
+      if(id!==run)return;
+      const verified=$('status').textContent.startsWith('PASS ');
+      $('view').textContent=verified?'The image could not be displayed.':'The data check failed.';
+      if(!verified)$('status').textContent='FAIL';
+      $('info').textContent=e.message
+    }
+  };
+  $('reset').onclick=reset;
+  reset()
+})();
+</script></body></html>

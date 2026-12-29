@@ -1,0 +1,18 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+
+# Temporary files and local output
+~$*
+.DS_Store
+Thumbs.db
+/office-interactive-html/*.pptx
+/office-interactive-html/*.ppsx
+/office-interactive-html/*.xlsx
+/office-interactive-html/*.docx
+/output/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Office 대화형 HTML"
+  short_description: "PowerPoint, Excel, Word에서 조작하는 HTML 개체를 만들고 검사합니다"
+  default_prompt: "$office-interactive-html 이 HTML을 검사하고 로컬 자산을 묶어 Office 문서로 만들어줘. 실제로 확인한 동작도 알려줘."

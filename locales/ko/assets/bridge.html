@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>두 개체의 통신 실험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123f42;background:#edf5f4;font-family:"Segoe UI","Malgun Gothic",sans-serif}
+main{position:fixed;inset:0;overflow:auto;padding:5vh 5vw;font-size:clamp(11px,2.5vw,31px)}h1{font-size:1.45em;margin:0 0 .6em}
+strong{display:block;font-size:2.6em;font-variant-numeric:tabular-nums;line-height:1.32}
+section{display:grid;grid-template-columns:1fr 1fr;gap:.8em}article{padding:.65em 1em;border-radius:.6em;background:#fff}
+button{background:#00695b;color:white;border:0;border-radius:.35em;font:inherit;font-weight:700;cursor:pointer;padding:.5em .8em}
+button+button{background:#d1e9e8;color:#113737}footer{display:flex;gap:.45em;flex-wrap:wrap;margin:1em 0 .5em}
+output{font-size:.8em;font-family:Consolas,monospace}small{display:block;font-size:.8em;margin-top:.4em}
+</style></head>
+<body><main><h1>두 개체의 통신 실험</h1>
+<section><article>여기서 보낸 횟수<strong id="out">0</strong></article><article>다른 곳에서 받음<strong id="in">0</strong></article></section>
+<footer><button id="send">신호 보내기</button><button id="save">테스트값 기록</button><button id="read">다시 읽기</button><button id="clear">테스트값 지우기</button></footer>
+<output id="probe">STATIC</output>
+<small>L은 로컬, S는 세션 저장소 값입니다. 숫자 1만 기록하고 실험 뒤 지우세요.</small></main>
+<script>
+(()=>{
+const key="oih-probe-v1-19c8c57b", token="oih-demo-pulse", $=s=>document.getElementById(s);
+let sent=0,received=0,events=0,channel;
+try{channel=new BroadcastChannel(key); channel.onmessage=e=>{if(e.data===token){received++;paint()}}}catch(e){}
+function get(store){try{let v=window[store].getItem(key);return v===null?'-':v==='1'?'1':'other'}catch(e){return 'error'}}
+function paint(){
+ $('out').textContent=sent;$('in').textContent=received;
+ $('probe').textContent='BRIDGE out='+sent+' in='+received+' L='+get("localStorage")+' S='+get("sessionStorage")+' ev='+events+' BC='+Number(!!channel)
+}
+function mark(v){
+ for(const store of ['localStorage','sessionStorage']){
+  try{
+    const db=window[store];
+    if(v && get(store)==='-')db.setItem(key,'1');
+    if(!v && get(store)==='1')db.removeItem(key)
+  }catch(e){}
+ }
+ paint()
+}
+$('send').onclick=()=>{if(channel){channel.postMessage(token);sent++}paint()};
+$('read').onclick=paint;$('save').onclick=()=>mark(true);$('clear').onclick=()=>mark(false);
+window.addEventListener('storage',e=>{if(e.key===key){events++;paint()}});
+paint();
+})();
+</script></body></html>
