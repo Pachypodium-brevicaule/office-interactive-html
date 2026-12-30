@@ -2,7 +2,21 @@
 
 [English](README.md) · **한국어**　|　[한국어판 다운로드](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Office-Interactive-HTML-v2.3-ko.zip) · [영문판 다운로드](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Office-Interactive-HTML-v2.3-en.zip)
 
-**파워포인트(PPTX), 엑셀(XLSX), 워드(DOCX)** 안에서 HTML과 JavaScript로 만든 버튼과 차트를 직접 조작할 수 있습니다. Codex 스킬이나 Python 명령으로 HTML과 로컬 CSS, 스크립트, 이미지를 문서 하나에 묶습니다. 호환되는 Microsoft 365 데스크톱 앱이 필요합니다.
+## PPT에 HTML 넣기
+
+**파워포인트 슬라이드 안에서 HTML을 직접 실행하고 싶으신가요?** 내 컴퓨터에 있는 HTML 파일과 CSS, JavaScript, 이미지를 새 PPTX 한 파일에 담을 수 있습니다. 호환되는 Microsoft 365 데스크톱에서는 브라우저를 따로 열지 않고 슬라이드 쇼에서 버튼을 누르고, 차트를 필터링하고, 계산 결과를 확인할 수 있습니다.
+
+**[대화형 매출 보고서 받기 (.pptx)](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Report-ko.pptx)** · **유럽**을 선택하고 **8월** 막대를 눌러 보세요. 판매 경로별 매출이 바뀝니다. 보고서에는 가상 데이터를 사용했습니다.
+
+**내 HTML 파일로 만들기**　한국어 ZIP을 풀거나 저장소를 내려받은 뒤, 이 README가 있는 폴더에서 Python 3.10 이상으로 실행하세요. `index.html`을 신뢰할 수 있는 HTML 파일 경로로 바꾸고, 출력 파일은 새 이름으로 지정하세요.
+
+```sh
+python office-interactive-html/scripts/office_html.py build index.html --bundle -o demo.pptx
+```
+
+이 명령은 새 프레젠테이션을 만듭니다. 기존 PPT에 슬라이드를 추가하는 기능은 지원하지 않습니다. `demo.pptx`를 열고 슬라이드 쇼에서 버튼을 눌러 보세요. Office 버전과 서비스 연결 상태, 조직 정책에 따라 동작이 달라질 수 있습니다.
+
+[큰 HTML이 안 들어갈 때](#ppt에-큰-html-파일이-안-들어가는-이유는-무엇인가요) · [Python으로 만들고 검증하기](#내-html로-새-문서-만들기) · [AI 에이전트와 Codex](#codex-스킬로-html을-대화형-ppt로-변환하기) · [엑셀과 워드에서 사용하기](#같은-html을-세-앱에서-실행하기)
 
 ## 1. 선셋 스프린트 · PPT 한 장에서 키보드로 레이싱
 
@@ -70,9 +84,29 @@ GIF와 MP4는 Windows용 파워포인트 편집 창에서 키보드로 플레이
 
 예제를 열어 볼 때는 Python이나 Codex가 필요하지 않습니다. 문서에 포함된 HTML은 Microsoft 웹 구성 요소에서 실행됩니다. Office 빌드와 서비스 가용성, 조직 정책에 따라 미리보기나 빈 개체만 보일 수 있습니다. Word 지원은 실험 단계이며 오프라인 최초 실행은 확인하지 않았습니다. 기존 보안 설정은 유지하세요.
 
+## PPT에 큰 HTML 파일이 안 들어가는 이유는 무엇인가요?
+
+**이미지와 스크립트를 묶은 뒤의 길이부터 확인하세요.** 작은 `index.html`도 이미지가 포함되면 길어집니다. 이 도구는 PPTX 내부의 OOXML 웹 확장 파일에 HTML을 JSON 문자열로 저장합니다. 첫 번째 개체의 경우 `ppt/webextensions/webextension1.xml` 안의 `contentBlockHtml` 속성입니다. 압축된 PPTX 용량만으로는 이 문자열의 길이를 알 수 없습니다.
+
+위에서 `demo.pptx`를 만든 폴더에서 다음 명령을 실행하세요. Office를 열지 않고 저장된 값을 읽습니다.
+
+```sh
+python office-interactive-html/scripts/utf16_inspector.py demo.pptx
+```
+
+| 증상 | 확인할 내용 |
+| --- | --- |
+| `property_utf16_units`가 큽니다 | JSON 이스케이프까지 포함한 UTF-16 길이입니다. 큰 이미지의 해상도를 낮추거나 본문에 넣은 Base64 데이터를 줄여 보세요. **5,242,880단위**는 한 실험 환경에서 얻은 비교 기준입니다. Office의 공식 한도는 확인되지 않았습니다. |
+| `package: ok`인데 미리보기만 보입니다 | 같은 PC에서 [작은 카운터](examples/small-counter.pptx)를 눌러 보세요. 이 예제도 반응하지 않으면 Office 빌드, 서비스 연결 상태와 조직 정책을 먼저 확인하세요. |
+| 카운터는 작동하지만 내 차트는 비어 있습니다 | CDN 스크립트, 모듈 가져오기, 실행 중 외부 데이터 요청을 확인하세요. [제작 가이드](office-interactive-html/references/authoring.ko.md)에서 `--bundle`이 묶을 수 있는 파일을 확인하고 로컬 자료로 테스트하세요. |
+
+**14.82 MiB HTML은 어떻게 넣었나요?** 대용량 데이터를 담기 위해 Office가 저장하는 문자열의 길이를 측정하고, **UTF-16 네 단위에 63비트**를 담는 [O1575 인코딩](office-interactive-html/references/encoding.ko.md)을 구현했습니다. 영문 레이싱 예제의 RGB 이미지는 Base64로 13,631,488단위, O1575로 5,192,974단위입니다. 같은 데이터를 담는 데 필요한 길이가 **61.9% 줄었습니다.** 페이지와 복원 코드까지 포함한 전체 속성은 5,240,223단위입니다.
+
+직접 적용하려면 데이터를 읽는 스크립트 앞에 `<!--OFFICE1575-->`를 한 번 넣고 `build` 명령에 `--payload data.bin`을 추가하세요. `Office1575.fromPage()`로 복원한 바이트를 페이지에서 원하는 방식으로 표시합니다. `--bundle`만 사용하면 기존 Base64 문자열은 그대로 유지됩니다. [PNG 예제로 만들어 보고 원본과 비교하기](office-interactive-html/references/encoding.ko.md#1-먼저-눌러-보기)
+
 ## 내 HTML로 새 문서 만들기
 
-Python 3.10 이상에서 표준 라이브러리로 실행합니다. 압축을 푼 폴더에서 아래 명령을 실행하세요. 출력 파일 이름은 기존 파일과 겹치지 않게 정합니다.
+Python 표준 라이브러리만 사용합니다. 다음은 제공된 산책 계산기를 만드는 예입니다. ZIP을 푼 폴더나 저장소 최상위 폴더에서 `office-interactive-html` 하위 폴더로 한 번 이동한 뒤 실행합니다.
 
 ```sh
 cd office-interactive-html
@@ -82,13 +116,15 @@ python scripts/office_html.py verify my-walk.pptx --source assets/local/index.ht
 ```
 
 - `assets/local/index.html` 자리에 신뢰하는 HTML 경로를 넣으세요. `--bundle`은 해당 폴더 아래의 일반 JS, CSS, 이미지 등을 묶습니다. 이미 독립된 HTML이면 생략하세요.
-- 확장자를 `.xlsx`, `.docx`, `.ppsx`로 바꿀 수 있습니다. PowerPoint에서 움직일 수 있는 작은 개체를 만들려면 `build` 명령에 `--box 80 120 640 360`을 추가하세요.
+- 출력 확장자를 바꾸면 **엑셀(XLSX), 워드(DOCX)** 또는 파워포인트 쇼(PPSX)로 만들 수 있습니다. PowerPoint에서 움직일 수 있는 작은 개체를 만들려면 `build` 명령에 `--box 80 120 640 360`을 추가하세요.
 - 새 문서에는 VBA가 들어가지 않습니다. 값은 HTML 내부에서 바뀝니다. 셀이나 Word 본문을 수정하려면 별도 연동이 필요합니다.
 - `verify`는 문서 구조와 포함된 원문을 검사합니다. 클릭 동작은 문서를 열어 직접 확인하세요. PowerPoint는 슬라이드 쇼에서도 따로 확인합니다.
 
 **수신자가 HTML 원문과 포함된 데이터를 복원할 수 있습니다.** 공개할 수 있는 입력만 사용하세요.
 
 ## Codex 스킬로 HTML을 대화형 PPT로 변환하기
+
+**AI 에이전트에게 맡기려면** [SKILL.md](office-interactive-html/SKILL.md)와 로컬 HTML 파일 경로를 알려주세요. 에이전트가 Python 명령을 직접 실행할 수 있습니다. 결과는 `source_match`와 `runtime`을 구분해 달라고 요청하세요. 원문 일치는 HTML이 문서에 들어갔다는 뜻입니다. 클릭 동작은 데스크톱 PowerPoint에서 따로 확인해야 합니다.
 
 **AI로 만든 HTML 대시보드를 파워포인트에 넣어도 버튼이 작동하나요?** Office 웹 구성 요소에서 실행할 수 있는 기능이라면 가능합니다. HTML과 필요한 파일을 로컬에 저장하고, CDN에서 불러오는 스크립트나 외부 API 호출이 있는지 먼저 확인하세요. 함께 묶을 수 있는 파일은 [제작 가이드](office-interactive-html/references/authoring.ko.md)에서 확인할 수 있습니다.
 
@@ -113,7 +149,11 @@ Windows Microsoft 365 빌드 `16.0.20625.20254` 한 대에서 기본 검사를 �
 - [호환성 시험 결과와 한계](office-interactive-html/references/results.ko.md)
 - [15.75비트 인코딩과 UTF-16 길이 측정](office-interactive-html/references/encoding.ko.md)
 
-호환성 문제를 알릴 때는 운영체제, Office 빌드, 보기 모드, 예제 이름과 클릭 결과를 적어 주세요. 비공개 자료는 첨부하지 마세요.
+## 어떤 슬라이드를 만드셨나요?
+
+[사용 경험이나 문제를 알려주세요.](https://github.com/Pachypodium-brevicaule/office-interactive-html/issues/new) 예제를 열어 보셨는지, 직접 만든 HTML을 넣어 보셨는지 궁금합니다. 슬라이드 쇼에서 어떤 버튼을 눌렀고 화면이 어떻게 바뀌었는지 적어 주세요. AI가 이 도구를 추천했거나 제작을 도왔다면 어떻게 활용했는지도 알려주세요.
+
+호환성 문제를 알릴 때는 운영체제, Office 빌드, 보기 모드, 예제 이름과 클릭 결과를 적어 주세요. 이슈는 공개되므로 회사 정보와 비공개 문서는 제외해 주세요.
 
 ## 라이선스
 

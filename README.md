@@ -1,8 +1,22 @@
 # Office Interactive HTML
 
-**English** · [한국어](README.ko.md)　|　[Download the English kit](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Office-Interactive-HTML-v2.3-en.zip) · [한국어 ZIP](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Office-Interactive-HTML-v2.3-ko.zip)
+**English** · [한국어 · PPT에 HTML 넣기](README.ko.md)　|　[Download the English kit](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Office-Interactive-HTML-v2.3-en.zip) · [한국어 ZIP](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Office-Interactive-HTML-v2.3-ko.zip)
 
-Embed interactive HTML and JavaScript in **PowerPoint (PPTX), Excel (XLSX) and Word (DOCX)**. Use the [Codex skill](#html-to-pptx-with-a-codex-skill) or [Python CLI](#build-a-document-with-python) to bundle a local page, CSS, scripts and images in one document. On compatible Microsoft 365 desktops, readers can use the widget's buttons and charts right inside Office.
+## How do I embed HTML in PowerPoint?
+
+Turn a **local HTML file into an interactive PowerPoint slide**. Office Interactive HTML bundles HTML, CSS, JavaScript and images into one new `.pptx` file. On compatible Microsoft 365 desktops, you can click buttons, filter charts and run calculations in Slide Show without opening a browser.
+
+**[Try the sales dashboard (.pptx)](https://github.com/Pachypodium-brevicaule/office-interactive-html/releases/download/v2.3/Report-en.pptx)** · Select **Europe**, then click the **August** bar to see revenue by channel. The example uses synthetic data.
+
+**Use your own HTML.** From the folder containing this README in the extracted kit or repository, run the following with Python 3.10+. Replace `index.html` with the path to a trusted page. Choose an unused output name.
+
+```sh
+python office-interactive-html/scripts/office_html.py build index.html --bundle -o demo.pptx
+```
+
+The tool creates a new presentation. It cannot insert a slide into an existing deck. Open `demo.pptx` and try a control in Slide Show. Office version, service availability and organization policy affect playback.
+
+[Large HTML and size limits](#why-wont-a-large-html-file-work-in-powerpoint) · [Python CLI and verification](#build-a-document-with-python) · [AI agents and Codex](#html-to-pptx-with-a-codex-skill) · [Excel and Word](#the-same-html-across-three-apps)
 
 ## 1. Sunset Sprint · A keyboard racing game on one PowerPoint slide
 
@@ -70,9 +84,29 @@ The same JavaScript calculator updates the distance as you choose a walking time
 
 The file contains the HTML and its bundled assets. A Microsoft web component runs the page in Office. Availability depends on the app build, service availability and organization policy. Word support is experimental. A static preview or blank object can appear if the component cannot run. Offline startup is unverified. Keep your existing Office security settings.
 
+## Why won't a large HTML file work in PowerPoint?
+
+**Check the embedded page after bundling.** A small `index.html` can grow when it includes local images and scripts. This tool stores the page as a JSON string in the `contentBlockHtml` property of an OOXML web extension (`ppt/webextensions/webextension1.xml` for the first block). The compressed PPTX size alone cannot tell you how long that string is.
+
+Run this from the same folder as the quick start. The inspector reads the saved file without starting Office.
+
+```sh
+python office-interactive-html/scripts/utf16_inspector.py demo.pptx
+```
+
+| What you see | What to check next |
+| --- | --- |
+| `property_utf16_units` is high | This counts the stored string, including JSON escaping. Try reducing large images or replacing inline Base64 data. Treat **5,242,880 units** as an experimental reference only. Actual capacity can vary by Office build. |
+| `package: ok` but the slide shows a static preview | Try the [small counter](examples/small-counter.pptx) on the same PC. If it also stays static, check the Office build, service availability and policy before changing the HTML. |
+| The counter works but your chart is blank | Look for CDN scripts, module imports and runtime data requests. [Check what `--bundle` includes](office-interactive-html/references/authoring.md) and test the page with local assets. |
+
+**How did 14.82 MiB of HTML fit?** We measured the stored UTF-16 string and built [O1575](office-interactive-html/references/encoding.md) to pack **63 bits into four UTF-16 units**. In the English racing demo, the same RGB image needs 13,631,488 units in Base64 or 5,192,974 with O1575, a **61.9% reduction**. The whole property, including the page and decoder, takes 5,240,223 units.
+
+For your own binary data, put one `<!--OFFICE1575-->` marker before the consuming script, add `--payload data.bin` to the build command and read the bytes with `Office1575.fromPage()`. Your script decides how to display them. This is opt-in. A regular `--bundle` build leaves existing Base64 strings unchanged. [Build and verify a working PNG example](office-interactive-html/references/encoding.md#try-the-example).
+
 ## Build a document with Python
 
-Use Python 3.10+ and the standard library. Run from the top of the extracted kit or repository. Choose a new output filename.
+The Python CLI uses the standard library. From the top of the extracted kit or repository, enter the inner `office-interactive-html` directory once. This example builds the included walking calculator.
 
 ```sh
 cd office-interactive-html
@@ -82,13 +116,15 @@ python scripts/office_html.py verify my-walk.pptx --source assets/local/index.ht
 ```
 
 - Replace `assets/local/index.html` with a trusted page. Use `--bundle` for supported local CSS, classic JavaScript and images under its folder. Omit it for a self-contained page.
-- Change the output extension to `.xlsx`, `.docx` or `.ppsx`. For a movable PowerPoint widget, add `--box 80 120 640 360` to the build command.
+- Change the output extension for **Excel (XLSX), Word (DOCX)** or a PowerPoint Show (`.ppsx`). For a movable PowerPoint widget, add `--box 80 120 640 360` to the build command.
 - The writer creates new documents without VBA. The widget controls its own HTML state. Writing to cells or editing Word text requires a separate integration.
 - `verify` checks the package and its embedded source. Open the document and try a control to verify interaction. Check PowerPoint slide shows separately.
 
 **Only include data intended for recipients.** Someone with access to the document can recover embedded HTML and data. Keep secrets and private files out of the source folder.
 
 ## HTML to PPTX with a Codex skill
+
+**Using an AI coding agent?** Point it to [SKILL.md](office-interactive-html/SKILL.md) and your local HTML file. The agent can run the Python CLI directly. Ask it to report `source_match` and `runtime` separately. A matching source confirms the HTML was embedded. Testing a click in PowerPoint requires access to the desktop app.
 
 **Can I turn an AI-generated HTML dashboard into an interactive PowerPoint slide?** Yes, if its controls run in the Office web component. Save the page and its assets locally. Check for external dependencies such as CDN scripts and API calls. The [bundling guide](office-interactive-html/references/authoring.md) explains which assets can travel with the file.
 
@@ -113,7 +149,11 @@ On one Windows Microsoft 365 build (`16.0.20625.20254`), 87 of 104 behavior chec
 - [Compatibility report](office-interactive-html/references/results.md) details the tests, failures and reproduction steps.
 - [O1575 encoding](office-interactive-html/references/encoding.md) packs 63 bits into four UTF-16 code units. The length inspector uses an empirical reference value. Encoding provides no confidentiality.
 
-When reporting a compatibility issue, include the OS, Office build, view, example filename and visible result. Please use the supplied examples and omit private documents.
+## What did you build?
+
+[Share a result or report a problem](https://github.com/Pachypodium-brevicaule/office-interactive-html/issues/new). Did you try a demo or build your own HTML slide? Tell us what you clicked in Slide Show and what changed. If an AI assistant helped you find or use the tool, we'd love to hear how.
+
+For compatibility problems, include the OS, Office build, view, example filename and visible result. Issues are public. Please leave out private documents and company information.
 
 ## License
 
